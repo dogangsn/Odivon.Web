@@ -7,6 +7,7 @@ import { Globe2, Sun, Moon, ChevronDown, ArrowUpRight } from 'lucide-react';
 import { messages, type Locale } from '@/lib/messages';
 import { ui } from '@/lib/ui-messages';
 import { CookieConsent, openCookieSettings } from '@/components/cookie-consent';
+import { LiveSupport } from '@/components/live-support';
 import { consentMessages, shellMessages } from '@/lib/consent-messages';
 import { metaFor } from '@/lib/page-meta';
 import { productKeywords } from '@/lib/product-seo';
@@ -37,6 +38,7 @@ export function SiteShell({children}:{children:ReactNode}) {
  <div className="page-transition" key={`${pathname}-${locale}`}>{children}</div>
  <footer className="wrap"><div className="footer-top">{brand}<p>{t.footer}</p><a href="#main">{t.top}<ArrowUpRight size={17}/></a></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Odivon</span><a href={`mailto:${site.email}`}>{site.email}</a><a href={site.phoneHref}>{site.phone}</a><span>{site.address.full}</span><span>{u.productFooter}</span><nav className="footer-legal" aria-label={s.legalNav}><Link href="/gizlilik-politikasi">{s.privacy}</Link><Link href="/kullanim-sartlari">{s.terms}</Link><button type="button" onClick={openCookieSettings}>{consentMessages[locale].reopen}</button></nav></div></footer>
  <CookieConsent locale={locale}/>
+ <LiveSupport locale={locale}/>
  </Preferences.Provider>;
 }
 

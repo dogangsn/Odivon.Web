@@ -21,10 +21,10 @@ export const privacy: Record<Locale, LegalDoc> = {
         `Gizlilikle ilgili tüm sorular için ${c.kvkkEmail} adresine yazabilirsin.`,
       ] },
       { id: 'islenen-veriler', title: '2. İşlenen kişisel veriler', blocks: [
-        'Bu site üyelik veya form içermez. İşlenen veriler şunlarla sınırlıdır:',
+        'Bu sitede üyelik yoktur; tek form sağ alttaki Canlı Destek kutusudur. İşlenen veriler şunlarla sınırlıdır:',
         [
           'İşlem güvenliği verileri: IP adresi, tarayıcı ve cihaz bilgisi, ziyaret zamanı. Bu kayıtlar barındırma sağlayıcısının sunucularında teknik olarak oluşur.',
-          'İletişim verileri: bize e-posta gönderirsen ad, e-posta adresi ve mesaj içeriği.',
+          'İletişim verileri: bize e-posta gönderirsen ya da Canlı Destek kutusunu kullanırsan ad, e-posta adresi, mesaj içeriği ve mesajın gönderildiği sayfa.',
           'Tercih verileri: dil, görünüm ve çerez seçimin. Bunlar yalnızca senin tarayıcında saklanır.',
           'Analitik veriler: yalnızca izin verirsen, ziyaret edilen sayfalar, ziyaret süresi, yaklaşık konum (ülke/şehir) ve cihaz türü gibi anonimleştirilmiş kullanım istatistikleri.',
         ],
@@ -46,7 +46,7 @@ export const privacy: Record<Locale, LegalDoc> = {
         'Kişisel verilerin satılmaz. Yalnızca hizmeti sunmak için gereken ölçüde aşağıdaki taraflarla paylaşılabilir:',
         [
           'Barındırma sağlayıcısı (ör. Vercel Inc., ABD): sitenin sunulması ve güvenlik kayıtları.',
-          'E-posta hizmet sağlayıcısı: gönderdiğin e-postaların iletilmesi ve saklanması.',
+          'E-posta hizmet sağlayıcıları (ör. Resend, ABD): gönderdiğin e-postaların ve Canlı Destek mesajlarının iletilmesi ve saklanması.',
           'Google Ireland Ltd. / Google LLC: yalnızca analitiğe izin verirsen kullanım istatistikleri.',
           'Yetkili kamu kurum ve kuruluşları: yasal zorunluluk bulunduğunda.',
         ],
@@ -78,10 +78,10 @@ export const privacy: Record<Locale, LegalDoc> = {
         `Send any privacy question to ${c.kvkkEmail}.`,
       ] },
       { id: 'islenen-veriler', title: '2. Personal data we process', blocks: [
-        'This site has no accounts or forms. We only process:',
+        'This site has no accounts; its only form is the Live Support box at the bottom right. We only process:',
         [
           'Security data: IP address, browser and device details and time of visit, logged technically by our hosting provider.',
-          'Contact data: your name, email address and message if you email us.',
+          'Contact data: your name, email address, message and the page it was sent from if you email us or use the Live Support box.',
           'Preference data: your language, appearance and cookie choice, stored only in your browser.',
           'Analytics data: only with your consent, anonymised usage statistics such as pages viewed, visit duration, approximate location (country/city) and device type.',
         ],
@@ -103,7 +103,7 @@ export const privacy: Record<Locale, LegalDoc> = {
         'We never sell personal data. It may be shared only as far as needed to run the service with:',
         [
           'Our hosting provider (e.g. Vercel Inc., USA): serving the site and security logs.',
-          'Our email provider: delivering and storing your emails.',
+          'Our email providers (e.g. Resend, USA): delivering and storing your emails and Live Support messages.',
           'Google Ireland Ltd. / Google LLC: usage statistics, only if you consent to analytics.',
           'Competent public authorities: where the law requires it.',
         ],
