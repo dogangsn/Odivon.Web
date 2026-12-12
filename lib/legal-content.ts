@@ -45,7 +45,7 @@ export const privacy: Record<Locale, LegalDoc> = {
       { id: 'aktarim', title: '5. Verilerin aktarılması', blocks: [
         'Kişisel verilerin satılmaz. Yalnızca hizmeti sunmak için gereken ölçüde aşağıdaki taraflarla paylaşılabilir:',
         [
-          'Barındırma sağlayıcısı (ör. Vercel Inc., ABD): sitenin sunulması ve güvenlik kayıtları.',
+          'Barındırma sağlayıcısı (Cloudflare, Inc., ABD): sitenin sunulması ve güvenlik kayıtları.',
           'E-posta hizmet sağlayıcısı: gönderdiğin e-postaların iletilmesi ve saklanması. Canlı Destek mesajları Odivon’un kendi sunucularında (MainAPI) saklanır.',
           'Google Ireland Ltd. / Google LLC: yalnızca analitiğe izin verirsen kullanım istatistikleri.',
           'Yetkili kamu kurum ve kuruluşları: yasal zorunluluk bulunduğunda.',
@@ -102,7 +102,7 @@ export const privacy: Record<Locale, LegalDoc> = {
       { id: 'aktarim', title: '5. Sharing your data', blocks: [
         'We never sell personal data. It may be shared only as far as needed to run the service with:',
         [
-          'Our hosting provider (e.g. Vercel Inc., USA): serving the site and security logs.',
+          'Our hosting provider (Cloudflare, Inc., USA): serving the site and security logs.',
           'Our email provider: delivering and storing your emails. Live Support messages are stored on Odivon’s own servers (MainAPI).',
           'Google Ireland Ltd. / Google LLC: usage statistics, only if you consent to analytics.',
           'Competent public authorities: where the law requires it.',
