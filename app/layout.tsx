@@ -5,7 +5,6 @@ import './portfolio.css';
 import './home-impact.css';
 import './motion.css';
 import './compliance.css';
-import './live-support.css';
 import { SiteShell } from '@/components/site-shell';
 import { pageMeta } from '@/lib/page-meta';
 import { site } from '@/lib/site';
