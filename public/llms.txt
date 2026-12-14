@@ -61,7 +61,7 @@ Odivon builds independent, ready-to-use cloud (SaaS) products for specific indus
 
 ## In development
 
-- [OdivonMachineCE](https://odivon.com/urunler/odivon-machine-ce): Manage the CE technical file as a living process, from risk assessment through declaration of conformity. (Machinery compliance; for machinery manufacturers, integrators and technical consultants)
+- [OdivonMachineCE](https://machinece.odivon.com): Manage the CE technical file as a living process, from risk assessment through declaration of conformity. (Machinery compliance; for machinery manufacturers, integrators and technical consultants)
 - [OdivonProductSafe](https://odivon.com/urunler/odivon-product-safe): Connect product identity, economic operators, risk evidence and incident records to sales channels. (Product safety; for manufacturers, importers and online sellers)
 - [OdivonPayFair](https://odivon.com/urunler/odivon-pay-fair): Make equivalent-work groups, pay gaps and remediation actions visible in a controlled analytics workspace. (Pay transparency; for HR, compensation and leadership teams)
 - [OdivonCargoDocs](https://odivon.com/urunler/odivon-cargo-docs): Manage transport orders, parties, cargo data and evidence documents in one shipment file. (Digital freight documents; for carriers, logistics operators and cargo owners)
