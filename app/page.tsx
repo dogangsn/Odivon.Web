@@ -61,6 +61,10 @@ export default function Home() {
       <h2 data-reveal>{t.approachTitle[0]}<br /><span>{t.approachTitle[1]}</span></h2>
       <div className="principles">{t.principles.map(([title, body], i) => <article key={title} data-reveal style={{ '--reveal-delay': `${i * 110}ms` } as CSSProperties}><div className="principle-top">{[<Focus key="focus" />, <Layers3 key="layers" />, <MoveUpRight key="move" />][i]}<span>0{i + 1}</span></div><h3>{title}</h3><p>{body}</p></article>)}</div>
     </section>
+    <section className="catalogue-callout partner-callout wrap" aria-labelledby="home-partner" data-reveal>
+      <div><span className="section-label">{locale === 'tr' ? 'PARTNERLİK PROGRAMI' : 'PARTNER PROGRAM'}</span><h2 id="home-partner">{locale === 'tr' ? 'İşletmelere Odivon’u önerin; her abonelik ödemesinden %25 kazanın.' : 'Recommend Odivon to businesses and earn 25% of every subscription payment.'}</h2></div>
+      <Link className="button" href="/partnerlik">{locale === 'tr' ? 'Programı incele' : 'See the program'}<ArrowRight size={18} /></Link>
+    </section>
     <section id="iletisim" className="contact-section">
       <div className="wrap contact-inner">
         <div className="contact-copy" data-reveal><div className="contact-eyebrow"><Mail size={17} />{t.contactLabel}</div><h2>{t.contactTitle[0]}<br /><span>{t.contactTitle[1]}</span></h2><p>{t.contactText}</p></div>

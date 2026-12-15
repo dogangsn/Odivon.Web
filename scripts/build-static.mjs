@@ -12,7 +12,7 @@ const result = spawnSync(process.execPath, [cli, 'build'], {
 });
 if (result.error) throw result.error;
 if (result.status !== 0) process.exit(result.status ?? 1);
-const required = ['index.html', 'urunler.html', 'gizlilik-politikasi.html', 'kullanim-sartlari.html', '404.html', 'robots.txt', 'sitemap.xml', 'llms.txt'];
+const required = ['index.html', 'urunler.html', 'partnerlik.html', 'gizlilik-politikasi.html', 'kullanim-sartlari.html', '404.html', 'robots.txt', 'sitemap.xml', 'llms.txt'];
 for (const page of required.map(file => `dist/client/${file}`)) {
   if (!existsSync(page)) throw new Error(`Missing exported file: ${page}`);
 }

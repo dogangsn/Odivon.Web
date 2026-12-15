@@ -8,6 +8,7 @@ import { productKeywords } from '@/lib/product-seo';
 import { products } from '@/lib/products';
 import { site } from '@/lib/site';
 import { ui } from '@/lib/ui-messages';
+import { usePartnerRef, withPartnerRef } from '@/lib/partner-ref';
 
 const copy = {
   tr: { why: 'Ne kazandırır?', highlights: 'Öne çıkanlar', demo: 'Demoyu dene', contact: 'Teklif veya bilgi iste', noDemo: 'Bu ürün geliştirme aşamasında. Haber almak için bize yazabilirsin.', live: 'KULLANIMA AÇIK', building: 'GELİŞTİRİLİYOR', pilot: 'PİLOT', related: 'Diğer Odivon ürünleri', all: 'Tüm ürünler', subject: 'hakkında bilgi talebi' },
@@ -20,6 +21,7 @@ export function ProductDetail({ id }: { id: string }) {
   const u = ui[locale];
   const product = products.find(p => p.id === id)!;
   const Icon = productIcons[product.symbol];
+  const partnerRef = usePartnerRef();
   const keyword = productKeywords[product.id]?.[locale] ?? product.category[locale];
   const status = product.status === 'available' ? t.live : product.status === 'pilot' ? t.pilot : t.building;
   const mailto = `mailto:${site.email}?subject=${encodeURIComponent(`${product.name} ${t.subject}`)}`;
@@ -36,7 +38,7 @@ export function ProductDetail({ id }: { id: string }) {
         <p className="product-page-lead">{product.description[locale]}</p>
         <div className="hero-actions">
           {product.demoUrl
-            ? <a className="button" href={product.demoUrl} target="_blank" rel="noopener noreferrer">{t.demo}<ArrowUpRight size={18} /></a>
+            ? <a className="button" href={withPartnerRef(product.demoUrl, partnerRef)} target="_blank" rel="noopener noreferrer">{t.demo}<ArrowUpRight size={18} /></a>
             : <p className="dialog-pending"><Clock3 size={17} />{t.noDemo}</p>}
           <a className="text-link" href={mailto}>{t.contact}<ArrowRight size={18} /></a>
         </div>
