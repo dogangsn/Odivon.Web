@@ -86,7 +86,7 @@ export const partnerCopy: Record<Locale, PartnerCopy> = {
     faqLabel: '06 / SIKÇA SORULANLAR', faqTitle: 'Merak edilenler.',
     faq: [
       ['Satış ortağı olmak ücretli mi?', 'Hayır. Başvuru, panel ve pazarlama materyalleri ücretsizdir; satış hedefi ya da asgari adet şartı yoktur.'],
-      ['Komisyonu ne kadar süre alırım?', 'Getirdiğiniz işletme abone kaldığı sürece. Aylık ödeyen işletmede her ay, yıllık ödeyende her yıl ödeme anında komisyon oluşur.'],
+      ['Komisyonu ne kadar süre alırım?', 'Getirdiğiniz işletmenin aboneliği devam ettiği ve ödemesini yaptığı sürece. Aylık ödeyen işletmede her ay, yıllık ödeyende her yıl ödeme anında komisyon oluşur. Oran, işletmenin size bağlandığı gündeki orandır ve o işletme için değişmez.'],
       ['Ödemeyi nasıl alırım?', 'Kurumsal satış ortakları hakediş tutarı için fatura keser. Bireysel satış ortaklarına ödeme, mevzuata uygun belge (gider pusulası ve stopaj) ile yapılır. Ödeme banka havalesiyle yapılır.'],
       ['Müşteri paket değiştirirse ne olur?', 'Komisyon her zaman gerçekleşen ödeme üzerinden hesaplanır. Üst pakete geçen işletmeden daha fazla, alt pakete geçenden daha az komisyon alırsınız.'],
       ['Müşterimi kimin getirdiğini nasıl görürüm?', 'Satış ortağı panelinde getirdiğiniz işletmeleri, ürününü, abonelik durumunu ve her ödemeden doğan komisyonu ayrı ayrı görürsünüz.'],
@@ -151,7 +151,7 @@ export const partnerCopy: Record<Locale, PartnerCopy> = {
     faqLabel: '06 / FAQ', faqTitle: 'Common questions.',
     faq: [
       ['Does it cost anything?', 'No. The application, panel and marketing materials are free, with no sales targets or minimum volume.'],
-      ['How long do I earn?', 'For as long as the business you brought stays subscribed: every month for monthly plans and every year for yearly plans, when the payment is made.'],
+      ['How long do I earn?', 'For as long as the business you brought stays subscribed and keeps paying: every month for monthly plans and every year for yearly plans, when the payment is made. The rate is the one in effect when the business was linked to you and does not change for that business.'],
       ['How am I paid?', 'Companies invoice the statement amount. Individual sales partners are paid with the documents the law requires (expense voucher and withholding tax). Payouts are by bank transfer.'],
       ['What if the customer changes plan?', 'The commission always follows the actual payment: more for an upgrade, less for a downgrade.'],
       ['How do I see who I brought?', 'Your satış ortağı panel lists each business, its product, subscription status and the commission from every payment.'],
