@@ -25,6 +25,16 @@ export const pageMeta: Record<string, Record<Locale, PageMeta>> = {
       description: 'OdivonERP, OdivonGYM, OdivonFaturaPro, OdivonVET and more. Explore the Odivon product family and try the live applications.',
     },
   },
+  '/partnerlik': {
+    tr: {
+      title: 'Partnerlik Programı — Odivon’u önerin, %25 kazanın',
+      description: 'Odivon partnerlik programı: getirdiğiniz işletmenin her abonelik ödemesinden, abone kaldığı sürece %25 pay. Bireysel ve kurumsal başvuru, komisyon hesaplayıcı ve program kuralları.',
+    },
+    en: {
+      title: 'Partner Program — Recommend Odivon, earn 25%',
+      description: 'The Odivon partner program: earn 25% of every subscription payment from the businesses you bring, for as long as they stay. Apply as an individual or a company.',
+    },
+  },
   '/gizlilik-politikasi': {
     tr: {
       title: 'Gizlilik Politikası ve KVKK Aydınlatma Metni — Odivon',

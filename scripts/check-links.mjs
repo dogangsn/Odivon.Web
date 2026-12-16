@@ -1,5 +1,5 @@
 // Broken link check for the static export in dist/client.
-// Internal links: the target page (Vercel clean URLs) and any #anchor must exist.
+// Internal links: the target page (clean URLs: /urunler → urunler.html) and any #anchor must exist.
 // External links: checked over the network unless --offline is passed.
 // Usage: npm run build:static && npm run check:links [-- --offline]
 import { existsSync, readFileSync, readdirSync } from 'node:fs';

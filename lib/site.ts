@@ -7,6 +7,8 @@ export const site = {
   // Canonical origin without a trailing slash. TODO: confirm apex vs www.
   url: 'https://odivon.com',
   email: 'info@odivon.com',
+  // Odivon MainAPI (partner applications, live subscription prices).
+  mainApi: 'https://mainapi.odivon.com/api/v1',
   // Shown on the contact section, footer, legal pages and structured data.
   phone: '+90 532 486 17 98',
   phoneHref: 'tel:+905324861798',
@@ -25,9 +27,9 @@ export const site = {
   // Official profiles (LinkedIn, Instagram, X, YouTube...). TODO: add real URLs.
   sameAs: [] as string[],
   // <lastmod> in sitemap.xml. Update it when page content changes.
-  contentUpdated: '2026-11-06',
+  contentUpdated: '2026-12-16',
   // Date shown on the legal pages. Update it whenever the texts change.
-  legalUpdated: '2026-11-10',
+  legalUpdated: '2026-12-16',
   // TODO: replace with the registered company details (KVKK data controller).
   company: {
     legalName: '[Şirket unvanı]',
@@ -42,6 +44,7 @@ export const site = {
 export const sitePages: readonly { path: string; priority: number; changefreq: string }[] = [
   { path: '/', priority: 1.0, changefreq: 'weekly' },
   { path: '/urunler', priority: 0.9, changefreq: 'weekly' },
+  { path: '/partnerlik', priority: 0.7, changefreq: 'monthly' },
   { path: '/gizlilik-politikasi', priority: 0.3, changefreq: 'yearly' },
   { path: '/kullanim-sartlari', priority: 0.3, changefreq: 'yearly' },
 ];

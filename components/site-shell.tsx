@@ -7,11 +7,13 @@ import { Globe2, Sun, Moon, ChevronDown, ArrowUpRight } from 'lucide-react';
 import { messages, type Locale } from '@/lib/messages';
 import { ui } from '@/lib/ui-messages';
 import { CookieConsent, openCookieSettings } from '@/components/cookie-consent';
+import { LiveSupport } from '@/components/live-support';
 import { consentMessages, shellMessages } from '@/lib/consent-messages';
 import { metaFor } from '@/lib/page-meta';
 import { productKeywords } from '@/lib/product-seo';
 import { products } from '@/lib/products';
 import { site } from '@/lib/site';
+import { usePartnerRef } from '@/lib/partner-ref';
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem } from '@/components/ui/dropdown-menu';
 
 type Theme = 'light' | 'dark';
@@ -21,6 +23,7 @@ export function SiteShell({children}:{children:ReactNode}) {
  const [locale,setLocale]=useState<Locale>('tr');
  const [theme,setTheme]=useState<Theme>('dark');
  const pathname=usePathname();
+ usePartnerRef(); // keeps ?ref= from partner links for 60 days, on any page
  const t=messages[locale], u=ui[locale], s=shellMessages[locale];
  const mailto=`mailto:${site.email}?subject=${encodeURIComponent(s.mailSubject)}`;
  useEffect(()=>{try {const l=localStorage.getItem('odivon-language');if(l==='tr'||l==='en')setLocale(l);}catch{} setTheme(document.documentElement.dataset.theme==='light'?'light':'dark');},[]);
@@ -35,8 +38,9 @@ export function SiteShell({children}:{children:ReactNode}) {
  <DropdownMenu><DropdownMenuTrigger className="language-trigger preference-trigger" aria-label={`${u.language}: ${locale==='tr'?'Türkçe':'English'}`}><Globe2 className="globe-icon" size={17}/><span key={locale} className="language-name">{locale==='tr'?'Türkçe':'English'}</span><ChevronDown className="menu-chevron" size={14}/></DropdownMenuTrigger><DropdownMenuContent className="preference-menu language-menu" align="end" sideOffset={12}><div className="menu-heading">{u.language}<span>{u.choose}</span></div><DropdownMenuRadioGroup value={locale} onValueChange={chooseLocale}><DropdownMenuRadioItem value="tr" className="preference-option" lang="tr"><span className="locale-code">TR</span><span>Türkçe<small>Turkish</small></span></DropdownMenuRadioItem><DropdownMenuRadioItem value="en" className="preference-option" lang="en"><span className="locale-code">EN</span><span>English<small>İngilizce</small></span></DropdownMenuRadioItem></DropdownMenuRadioGroup></DropdownMenuContent></DropdownMenu>
  </div></header>
  <div className="page-transition" key={`${pathname}-${locale}`}>{children}</div>
- <footer className="wrap"><div className="footer-top">{brand}<p>{t.footer}</p><a href="#main">{t.top}<ArrowUpRight size={17}/></a></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Odivon</span><a href={`mailto:${site.email}`}>{site.email}</a><a href={site.phoneHref}>{site.phone}</a><span>{site.address.full}</span><span>{u.productFooter}</span><nav className="footer-legal" aria-label={s.legalNav}><Link href="/gizlilik-politikasi">{s.privacy}</Link><Link href="/kullanim-sartlari">{s.terms}</Link><button type="button" onClick={openCookieSettings}>{consentMessages[locale].reopen}</button></nav></div></footer>
+ <footer className="wrap"><div className="footer-top">{brand}<p>{t.footer}</p><a href="#main">{t.top}<ArrowUpRight size={17}/></a></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Odivon</span><a href={`mailto:${site.email}`}>{site.email}</a><a href={site.phoneHref}>{site.phone}</a><span>{site.address.full}</span><span>{u.productFooter}</span><nav className="footer-legal" aria-label={s.legalNav}><Link href="/partnerlik">{locale==='tr'?'Partnerlik programı':'Partner program'}</Link><Link href="/gizlilik-politikasi">{s.privacy}</Link><Link href="/kullanim-sartlari">{s.terms}</Link><button type="button" onClick={openCookieSettings}>{consentMessages[locale].reopen}</button></nav></div></footer>
  <CookieConsent locale={locale}/>
+ <LiveSupport locale={locale}/>
  </Preferences.Provider>;
 }
 

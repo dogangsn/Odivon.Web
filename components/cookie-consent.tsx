@@ -48,18 +48,19 @@ function saveConsent(analytics: boolean): Consent {
   return consent;
 }
 
-// Google Analytics 4 with Consent Mode v2. Nothing loads until the visitor
-// accepts analytics, and nothing loads at all while no measurement ID is set.
+// Google Analytics 4 with Consent Mode v2 (same setup as OdivonSchool). The tag
+// loads on every visit with storage denied, so GA sets no cookies and only gets
+// cookieless pings until the visitor accepts analytics. Nothing loads at all
+// while no measurement ID is set.
 function applyAnalytics(granted: boolean) {
   const id = site.gaMeasurementId;
   if (!id) return;
   if (!window.gtag) {
-    if (!granted) return;
     window.dataLayer = window.dataLayer ?? [];
     // gtag.js expects the arguments object itself, not an array.
     // eslint-disable-next-line prefer-rest-params
     window.gtag = function gtag() { window.dataLayer!.push(arguments); };
-    window.gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
+    window.gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: granted ? 'granted' : 'denied' });
     window.gtag('js', new Date());
     window.gtag('config', id, { anonymize_ip: true });
     const script = document.createElement('script');
@@ -86,11 +87,12 @@ export function CookieConsent({ locale }: { locale: Locale }) {
   const [details, setDetails] = useState(false);
   const [analytics, setAnalytics] = useState(false);
   const open = raw !== SERVER && (stored === null || reopened);
-  const storedAnalytics = stored?.analytics;
+  const storedAnalytics = stored?.analytics ?? false;
+  const hydrated = raw !== SERVER;
 
   useEffect(() => {
-    if (storedAnalytics !== undefined) applyAnalytics(storedAnalytics);
-  }, [storedAnalytics]);
+    if (hydrated) applyAnalytics(storedAnalytics);
+  }, [hydrated, storedAnalytics]);
 
   useEffect(() => {
     const reopen = () => { setAnalytics(parseConsent(readRaw())?.analytics ?? false); setDetails(true); setReopened(true); };

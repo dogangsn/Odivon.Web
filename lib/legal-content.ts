@@ -21,11 +21,12 @@ export const privacy: Record<Locale, LegalDoc> = {
         `Gizlilikle ilgili tüm sorular için ${c.kvkkEmail} adresine yazabilirsin.`,
       ] },
       { id: 'islenen-veriler', title: '2. İşlenen kişisel veriler', blocks: [
-        'Bu site üyelik veya form içermez. İşlenen veriler şunlarla sınırlıdır:',
+        'Bu sitede üyelik yoktur; formlar sağ alttaki Canlı Destek kutusu ve Partnerlik Programı başvuru formudur. İşlenen veriler şunlarla sınırlıdır:',
         [
           'İşlem güvenliği verileri: IP adresi, tarayıcı ve cihaz bilgisi, ziyaret zamanı. Bu kayıtlar barındırma sağlayıcısının sunucularında teknik olarak oluşur.',
-          'İletişim verileri: bize e-posta gönderirsen ad, e-posta adresi ve mesaj içeriği.',
-          'Tercih verileri: dil, görünüm ve çerez seçimin. Bunlar yalnızca senin tarayıcında saklanır.',
+          'İletişim verileri: bize e-posta gönderirsen ya da Canlı Destek kutusunu kullanırsan ad, e-posta adresi, mesaj içeriği ve mesajın gönderildiği sayfa.',
+          'Partner başvuru verileri: partnerlik başvurusu yaparsan ad soyad, şirket unvanı, vergi veya T.C. kimlik numarası (isteğe bağlı), e-posta, telefon, şehir, web sitesi, önermek istediğin ürünler ve müşterilere ulaşma kanalına ilişkin açıklaman.',
+          'Tercih verileri: dil, görünüm ve çerez seçimin; bir partner bağlantısıyla geldiysen partner kodu. Bunlar yalnızca senin tarayıcında saklanır.',
           'Analitik veriler: yalnızca izin verirsen, ziyaret edilen sayfalar, ziyaret süresi, yaklaşık konum (ülke/şehir) ve cihaz türü gibi anonimleştirilmiş kullanım istatistikleri.',
         ],
       ] },
@@ -33,20 +34,22 @@ export const privacy: Record<Locale, LegalDoc> = {
         [
           'Sitenin güvenli ve kesintisiz çalışması: KVKK m. 5/2-f, meşru menfaat.',
           'Sorularına ve iş birliği taleplerine yanıt vermek: KVKK m. 5/2-c, sözleşmenin kurulması ve m. 5/2-f, meşru menfaat.',
+          'Partnerlik başvurunu değerlendirmek, sonucunu bildirmek ve onaylanırsa partner sözleşmesini kurmak: KVKK m. 5/2-c, sözleşmenin kurulması.',
           'Hukuki yükümlülükleri yerine getirmek: KVKK m. 5/2-ç.',
           'Sitenin nasıl kullanıldığını ölçüp geliştirmek (analitik): KVKK m. 5/1, açık rıza. Rızanı istediğin an geri alabilirsin.',
         ],
       ] },
       { id: 'cerezler', title: '4. Çerezler ve benzeri teknolojiler', blocks: [
         'Zorunlu tercihler (her zaman açık): odivon-language, odivon-theme ve odivon-consent anahtarları tarayıcının yerel depolamasında tutulur. Sunucuya gönderilmez, sen silene kadar kalır.',
+        'Partner kodu (yalnızca partner bağlantısıyla gelirsen): odivon-partner-ref anahtarı, seni yönlendiren partnerin kodunu en fazla 60 gün tarayıcında tutar. Kod yalnızca ürün uygulamasına giden bağlantıya eklenir; kayıt sırasında kullanılıp kullanılmayacağına sen karar verirsin.',
         'Analitik çerezler (yalnızca izinle): Google Analytics 4 (ölçüm kimliği G-HE21XSKFCT) _ga ve _ga_<ID> çerezleri en fazla 2 yıl saklanır. İzin vermediğin sürece Google Analytics betiği hiç yüklenmez.',
         'Seçimini sayfanın altındaki “Çerez tercihleri” bağlantısından istediğin an değiştirebilirsin. Rızanı geri aldığında analitik çerezler silinir.',
       ] },
       { id: 'aktarim', title: '5. Verilerin aktarılması', blocks: [
         'Kişisel verilerin satılmaz. Yalnızca hizmeti sunmak için gereken ölçüde aşağıdaki taraflarla paylaşılabilir:',
         [
-          'Barındırma sağlayıcısı (ör. Vercel Inc., ABD): sitenin sunulması ve güvenlik kayıtları.',
-          'E-posta hizmet sağlayıcısı: gönderdiğin e-postaların iletilmesi ve saklanması.',
+          'Barındırma sağlayıcısı (Cloudflare, Inc., ABD): sitenin sunulması ve güvenlik kayıtları.',
+          'E-posta hizmet sağlayıcısı: gönderdiğin e-postaların iletilmesi ve saklanması. Canlı Destek mesajları Odivon’un kendi sunucularında (MainAPI) saklanır.',
           'Google Ireland Ltd. / Google LLC: yalnızca analitiğe izin verirsen kullanım istatistikleri.',
           'Yetkili kamu kurum ve kuruluşları: yasal zorunluluk bulunduğunda.',
         ],
@@ -59,10 +62,14 @@ export const privacy: Record<Locale, LegalDoc> = {
         'KVKK m. 11 uyarınca; verilerinin işlenip işlenmediğini öğrenme, işlenmişse bilgi talep etme, işleme amacını öğrenme, aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmişse düzeltilmesini, silinmesini veya yok edilmesini isteme, bu işlemlerin aktarıldığı kişilere bildirilmesini isteme, otomatik analiz sonucu aleyhine bir sonuca itiraz etme ve kanuna aykırı işleme nedeniyle zarara uğrarsan zararın giderilmesini talep etme haklarına sahipsin.',
         `Başvurunu kimliğini doğrulayan bilgilerle ${c.kvkkEmail} adresine veya ${c.address} adresine yazılı olarak iletebilirsin. Başvurular en geç 30 gün içinde ücretsiz olarak yanıtlanır.`,
       ] },
-      { id: 'urun-uygulamalari', title: '8. Ürün uygulamaları ve dış bağlantılar', blocks: [
+      { id: 'partner-basvurulari', title: '8. Partnerlik başvuruları', blocks: [
+        'Partnerlik Programı başvuru formuyla gönderdiğin veriler Odivon’un kendi sunucularında (MainAPI) saklanır ve yalnızca partnerlik ekibi tarafından başvurunun değerlendirilmesi için kullanılır. Başvuru alındı ve sonuç e-postaları e-posta hizmet sağlayıcımız üzerinden gönderilir.',
+        'Reddedilen başvurular sonuç tarihinden itibaren en fazla 1 yıl saklanır. Başvurun onaylanırsa verilerin partner sözleşmesi süresince ve sözleşme sona erdikten sonra yasal saklama süreleri (vergi mevzuatı gereği 10 yıl) boyunca saklanır.',
+      ] },
+      { id: 'urun-uygulamalari', title: '9. Ürün uygulamaları ve dış bağlantılar', blocks: [
         'Bu politika yalnızca odivon.com tanıtım sitesini kapsar. Ürün demoları (ör. erp.odivon.com) kendi uygulamalarıdır ve hesap oluşturduğunda o uygulamanın gizlilik koşulları geçerli olur.',
       ] },
-      { id: 'degisiklikler', title: '9. Değişiklikler', blocks: [
+      { id: 'degisiklikler', title: '10. Değişiklikler', blocks: [
         'Bu metni gerektiğinde güncelleyebiliriz. Güncel sürüm her zaman bu sayfada, son güncelleme tarihiyle birlikte yayımlanır.',
       ] },
     ],
@@ -78,11 +85,12 @@ export const privacy: Record<Locale, LegalDoc> = {
         `Send any privacy question to ${c.kvkkEmail}.`,
       ] },
       { id: 'islenen-veriler', title: '2. Personal data we process', blocks: [
-        'This site has no accounts or forms. We only process:',
+        'This site has no accounts; its forms are the Live Support box at the bottom right and the Partner Program application form. We only process:',
         [
           'Security data: IP address, browser and device details and time of visit, logged technically by our hosting provider.',
-          'Contact data: your name, email address and message if you email us.',
-          'Preference data: your language, appearance and cookie choice, stored only in your browser.',
+          'Contact data: your name, email address, message and the page it was sent from if you email us or use the Live Support box.',
+          'Partner application data: if you apply to the partner program, your name, company name, tax or national ID number (optional), email, phone, city, website, the products you want to recommend and how you reach customers.',
+          'Preference data: your language, appearance and cookie choice and, if you arrived through a partner link, the partner code, stored only in your browser.',
           'Analytics data: only with your consent, anonymised usage statistics such as pages viewed, visit duration, approximate location (country/city) and device type.',
         ],
       ] },
@@ -90,20 +98,22 @@ export const privacy: Record<Locale, LegalDoc> = {
         [
           'Running the site securely: legitimate interest (KVKK art. 5/2-f, GDPR art. 6(1)(f)).',
           'Answering your questions and partnership requests: steps prior to a contract and legitimate interest.',
+          'Reviewing your partner application, telling you the result and, if approved, entering into the partner contract: steps prior to a contract.',
           'Meeting legal obligations: legal obligation.',
           'Measuring and improving the site (analytics): your consent, which you can withdraw at any time.',
         ],
       ] },
       { id: 'cerezler', title: '4. Cookies and similar technologies', blocks: [
         'Essential preferences (always on): odivon-language, odivon-theme and odivon-consent are kept in your browser’s local storage. They are never sent to a server and stay until you delete them.',
+        'Partner code (only if you arrive through a partner link): odivon-partner-ref keeps the referring partner’s code in your browser for up to 60 days. It is only added to links to the product applications; you decide whether to use it when you sign up.',
         'Analytics cookies (consent only): Google Analytics 4 (measurement ID G-HE21XSKFCT) sets _ga and _ga_<ID> cookies, kept for up to 2 years. The Google Analytics script is not loaded at all until you consent.',
         'Change your choice at any time from “Cookie preferences” at the bottom of every page. Withdrawing consent deletes the analytics cookies.',
       ] },
       { id: 'aktarim', title: '5. Sharing your data', blocks: [
         'We never sell personal data. It may be shared only as far as needed to run the service with:',
         [
-          'Our hosting provider (e.g. Vercel Inc., USA): serving the site and security logs.',
-          'Our email provider: delivering and storing your emails.',
+          'Our hosting provider (Cloudflare, Inc., USA): serving the site and security logs.',
+          'Our email provider: delivering and storing your emails. Live Support messages are stored on Odivon’s own servers (MainAPI).',
           'Google Ireland Ltd. / Google LLC: usage statistics, only if you consent to analytics.',
           'Competent public authorities: where the law requires it.',
         ],
@@ -116,10 +126,14 @@ export const privacy: Record<Locale, LegalDoc> = {
         'You may ask whether your data is processed, request information and a copy, learn the purpose and recipients, ask for correction, deletion or destruction and for recipients to be notified, object to an adverse result of automated analysis and claim compensation for unlawful processing.',
         `Send your request with information that verifies your identity to ${c.kvkkEmail} or in writing to ${c.address}. We answer free of charge within 30 days.`,
       ] },
-      { id: 'urun-uygulamalari', title: '8. Product applications and external links', blocks: [
+      { id: 'partner-basvurulari', title: '8. Partner applications', blocks: [
+        'Data you send with the Partner Program application form is stored on Odivon’s own servers (MainAPI) and used only by the partner team to review your application. Confirmation and result emails are sent through our email provider.',
+        'Rejected applications are kept for up to 1 year after the decision. If you are approved, your data is kept for the term of the partner contract and afterwards for the statutory retention periods (10 years under tax law).',
+      ] },
+      { id: 'urun-uygulamalari', title: '9. Product applications and external links', blocks: [
         'This policy covers only the odivon.com marketing website. Product demos (e.g. erp.odivon.com) are separate applications; their own privacy terms apply when you create an account there.',
       ] },
-      { id: 'degisiklikler', title: '9. Changes', blocks: [
+      { id: 'degisiklikler', title: '10. Changes', blocks: [
         'We may update this policy when needed. The current version is always published on this page with its last updated date.',
       ] },
     ],

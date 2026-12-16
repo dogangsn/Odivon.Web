@@ -9,16 +9,18 @@ import { products, type Product } from '@/lib/products';
 import { ui } from '@/lib/ui-messages';
 import { Dialog, DialogTrigger, DialogContent, DialogTitle, DialogClose } from '@/components/ui/dialog';
 import { useScrollReveal } from '@/lib/use-scroll-reveal';
+import { usePartnerRef, withPartnerRef } from '@/lib/partner-ref';
 
 type Filter = 'all' | 'available' | 'upcoming';
 
-function ProductCard({ product, index }: { product: Product; index: number }) {
+function ProductCard({ product, index, partnerRef }: { product: Product; index: number; partnerRef: string | null }) {
   const { locale } = usePreferences();
   const u = ui[locale];
   const Icon = icons[product.symbol];
   const available = product.status === 'available';
   const statusText = available ? u.live : product.status === 'pilot' ? (locale === 'tr' ? 'PİLOT' : 'PILOT') : u.preview;
   const demoText = available ? u.demo : (locale === 'tr' ? 'Demoyu aç' : 'Open demo');
+  const demoUrl = product.demoUrl ? withPartnerRef(product.demoUrl, partnerRef) : undefined;
   return <article id={product.id} className="product-showcase" data-product={product.symbol} data-reveal>
     <div className="showcase-top">
       <span className="showcase-index">{String(index + 1).padStart(2, '0')} / ODIVON</span>
@@ -49,10 +51,10 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
             <div className="dialog-feature-title">{locale === 'tr' ? 'Öne çıkanlar' : 'Highlights'}</div>
             <ul className="dialog-features">{product.features[locale].map(feature => <li key={feature}><Check size={17} />{feature}</li>)}</ul>
             <Link className="dialog-page-link" href={`/urunler/${product.id}`}>{locale === 'tr' ? 'Ürün sayfasını aç' : 'Open product page'}<ArrowRight size={16} /></Link>
-            {product.demoUrl ? <a className="button dialog-cta" href={product.demoUrl} target="_blank" rel="noopener noreferrer">{demoText}<ArrowUpRight size={18} /></a> : <p className="dialog-pending"><Clock3 size={17} />{product.status === 'pilot' ? (locale === 'tr' ? 'Pilot portal için herkese açık demo henüz yok.' : 'A public demo is not yet available for this pilot portal.') : (locale === 'tr' ? 'Bu ürün geliştirme aşamasında. Demo henüz açık değil.' : 'This product is in development. A demo is not available yet.')}</p>}
+            {demoUrl ? <a className="button dialog-cta" href={demoUrl} target="_blank" rel="noopener noreferrer">{demoText}<ArrowUpRight size={18} /></a> : <p className="dialog-pending"><Clock3 size={17} />{product.status === 'pilot' ? (locale === 'tr' ? 'Pilot portal için herkese açık demo henüz yok.' : 'A public demo is not yet available for this pilot portal.') : (locale === 'tr' ? 'Bu ürün geliştirme aşamasında. Demo henüz açık değil.' : 'This product is in development. A demo is not available yet.')}</p>}
           </DialogContent>
         </Dialog>
-        {product.demoUrl && <a className="showcase-demo" href={product.demoUrl} target="_blank" rel="noopener noreferrer">{demoText}<ArrowUpRight size={17} /></a>}
+        {demoUrl && <a className="showcase-demo" href={demoUrl} target="_blank" rel="noopener noreferrer">{demoText}<ArrowUpRight size={17} /></a>}
       </div>
     </div>
   </article>;
@@ -62,6 +64,7 @@ export default function ProductsPage() {
   const { locale } = usePreferences();
   const u = ui[locale];
   const [filter, setFilter] = useState<Filter>('all');
+  const partnerRef = usePartnerRef();
   useScrollReveal(filter);
   const liveCount = products.filter(product => product.status === 'available').length;
   const visible = products.filter(product => filter === 'all' || (filter === 'upcoming' ? product.status !== 'available' : product.status === 'available'));
@@ -79,7 +82,7 @@ export default function ProductsPage() {
     </section>
     <section id="catalogue-list" className="portfolio-content wrap" aria-label={u.catalogue}>
       <div className="portfolio-heading" data-reveal><div><span className="section-label">01 / {u.catalogue.toLocaleUpperCase(locale)}</span><h2>{labels.section}</h2><p>{labels.sectionText}</p></div><fieldset className="portfolio-filters" aria-label={locale === 'tr' ? 'Ürün durumuna göre filtrele' : 'Filter products by status'}>{(['all','available','upcoming'] as const).map(key => <button key={key} type="button" className={filter === key ? 'active' : ''} aria-pressed={filter === key} onClick={() => setFilter(key)}>{labels[key]}<span>{key === 'all' ? products.length : key === 'available' ? liveCount : products.length - liveCount}</span></button>)}</fieldset></div>
-      <div className="portfolio-grid">{visible.map(product => <ProductCard key={product.id} product={product} index={products.indexOf(product)} />)}</div>
+      <div className="portfolio-grid">{visible.map(product => <ProductCard key={product.id} product={product} index={products.indexOf(product)} partnerRef={partnerRef} />)}</div>
     </section>
     <section className="portfolio-end"><div className="wrap portfolio-end-inner" data-reveal><span className="section-label">ODIVON / {locale === 'tr' ? 'GERÇEK ÜRÜNLER' : 'REAL PRODUCTS'}</span><h2>{labels.ctaTitle}</h2><p>{labels.ctaText}</p><div className="portfolio-end-actions"><a className="button" href={`mailto:info@odivon.com?subject=${encodeURIComponent(locale === 'tr' ? 'Ürün demosu talebi' : 'Product demo request')}`}>{locale === 'tr' ? 'Demo veya teklif iste' : 'Request a demo or quote'}<ArrowUpRight size={18}/></a><a href="#catalogue-list">{locale === 'tr' ? 'Ürünlere dön' : 'Back to products'}<ArrowUpRight size={18}/></a></div></div></section>
   </main>;
