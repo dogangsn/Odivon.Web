@@ -27,12 +27,12 @@ export const pageMeta: Record<string, Record<Locale, PageMeta>> = {
   },
   '/partnerlik': {
     tr: {
-      title: 'Partnerlik Programı — Odivon’u önerin, %25 kazanın',
-      description: 'Odivon partnerlik programı: getirdiğiniz işletmenin her abonelik ödemesinden, abone kaldığı sürece %25 pay. Bireysel ve kurumsal başvuru, komisyon hesaplayıcı ve program kuralları.',
+      title: 'Satış Ortaklığı Programı — Odivon’u önerin, %25 kazanın',
+      description: 'Odivon satış ortaklığı programı: getirdiğiniz işletmenin her abonelik ödemesinden, abone kaldığı sürece %25 pay. Bireysel ve kurumsal başvuru, komisyon hesaplayıcı ve program kuralları.',
     },
     en: {
-      title: 'Partner Program — Recommend Odivon, earn 25%',
-      description: 'The Odivon partner program: earn 25% of every subscription payment from the businesses you bring, for as long as they stay. Apply as an individual or a company.',
+      title: 'Sales Partner Program — Recommend Odivon, earn 25%',
+      description: 'The Odivon sales partner program: earn 25% of every subscription payment from the businesses you bring, for as long as they stay. Apply as an individual or a company.',
     },
   },
   '/gizlilik-politikasi': {
@@ -65,7 +65,10 @@ export const notFoundMeta: Record<Locale, PageMeta> = {
 // Title and description for any route, including product pages.
 export function metaFor(path: string, locale: Locale, catalogue: { id: string; name: string; description: Record<Locale, string>; category: Record<Locale, string> }[], keywords: Record<string, Record<Locale, string>>): PageMeta {
   if (pageMeta[path]) return pageMeta[path][locale];
-  const product = path.startsWith('/urunler/') ? catalogue.find(p => p.id === path.slice('/urunler/'.length)) : undefined;
+  const deck = path.startsWith('/urunler/') && path.endsWith('/sunum');
+  const slug = path.slice('/urunler/'.length, deck ? -'/sunum'.length : undefined);
+  const product = path.startsWith('/urunler/') ? catalogue.find(p => p.id === slug) : undefined;
   if (!product) return notFoundMeta[locale];
+  if (deck) return { title: `${product.name} ${locale === 'tr' ? 'ürün sunumu' : 'product presentation'} | Odivon`, description: product.description[locale] };
   return { title: `${product.name}: ${keywords[product.id]?.[locale] ?? product.category[locale]} | Odivon`, description: product.description[locale] };
 }
