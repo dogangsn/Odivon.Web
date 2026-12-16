@@ -27,7 +27,8 @@ writeFileSync(out('robots.txt'), [
 ].join('\n'));
 
 const productPages = products.map(p => ({ path: `/urunler/${p.id}`, priority: p.status === 'available' ? 0.8 : 0.5, changefreq: 'monthly' }));
-const urls = [...sitePages, ...productPages].map(page => [
+const deckPages = products.map(p => ({ path: `/urunler/${p.id}/sunum`, priority: 0.4, changefreq: "monthly" }));
+const urls = [...sitePages, ...productPages, ...deckPages].map(page => [
   '  <url>',
   `    <loc>${abs(page.path)}</loc>`,
   `    <lastmod>${today}</lastmod>`,
@@ -74,4 +75,4 @@ writeFileSync(out('llms.txt'), [
   '',
 ].join('\n'));
 
-console.log(`SEO files written: robots.txt, sitemap.xml (${sitePages.length + productPages.length} URLs), llms.txt (${products.length} products)`);
+console.log(`SEO files written: robots.txt, sitemap.xml (${sitePages.length + productPages.length + deckPages.length} URLs), llms.txt (${products.length} products)`);

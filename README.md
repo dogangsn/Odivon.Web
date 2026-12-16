@@ -29,6 +29,24 @@ npm run build
 
 Product readiness, detailed capabilities and demo URLs have not yet been supplied. No live demo endpoints are fabricated. Language and appearance preferences are stored in the visitor's browser.
 
+## Product presentations
+
+Every product has a 7-slide demo and sales presentation, in Turkish and English:
+
+- `/urunler/<id>/sunum`: the presentation in the browser (arrow keys, swipe, full screen). Linked from the product page.
+- `public/sunumlar/<id>-tr.pdf` and `<id>-en.pdf`: the same slides as 16:9 PDFs, downloadable from the product page and the presentation.
+- `lib/product-presentations.ts`: the customer challenges and demo flow per product, plus the shared slides (why Odivon, next step). Name, audience, description, outcome and features come from `lib/products.ts`. Add an entry here for every new product.
+
+Regenerate the PDFs after changing product or presentation content (needs Chrome or Edge; set `CHROME_PATH` for another Chromium browser):
+
+```sh
+npm run build:static
+npm run presentations              # all products
+npm run presentations -- odivon-gym   # one product
+```
+
+The PDFs are committed in `public/sunumlar`, so Cloudflare serves them without a browser at build time.
+
 ## SEO, analytics and legal pages
 
 - `lib/site.ts`: canonical URL, Google Analytics 4 ID and company details for the legal pages. Fields marked TODO must be filled before launch.

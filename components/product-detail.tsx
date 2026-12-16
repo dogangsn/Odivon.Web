@@ -1,18 +1,19 @@
 'use client';
 
 import Link from '@/components/plain-link';
-import { ArrowRight, ArrowUpRight, Check, Clock3 } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, Clock3, Download, Presentation } from 'lucide-react';
 import { usePreferences } from '@/components/site-shell';
 import { productIcons } from '@/lib/product-icons';
 import { productKeywords } from '@/lib/product-seo';
+import { presentationPdf } from '@/lib/product-presentations';
 import { products } from '@/lib/products';
 import { site } from '@/lib/site';
 import { ui } from '@/lib/ui-messages';
 import { usePartnerRef, withPartnerRef } from '@/lib/partner-ref';
 
 const copy = {
-  tr: { why: 'Ne kazandırır?', highlights: 'Öne çıkanlar', demo: 'Demoyu dene', contact: 'Teklif veya bilgi iste', noDemo: 'Bu ürün geliştirme aşamasında. Haber almak için bize yazabilirsin.', live: 'KULLANIMA AÇIK', building: 'GELİŞTİRİLİYOR', pilot: 'PİLOT', related: 'Diğer Odivon ürünleri', all: 'Tüm ürünler', subject: 'hakkında bilgi talebi' },
-  en: { why: 'Why it matters', highlights: 'Highlights', demo: 'Try the demo', contact: 'Request a quote or info', noDemo: 'This product is in development. Write to us to hear when it is ready.', live: 'AVAILABLE', building: 'IN DEVELOPMENT', pilot: 'PILOT', related: 'More Odivon products', all: 'All products', subject: 'information request' },
+  tr: { why: 'Ne kazandırır?', highlights: 'Öne çıkanlar', demo: 'Demoyu dene', contact: 'Teklif veya bilgi iste', noDemo: 'Bu ürün geliştirme aşamasında. Haber almak için bize yazabilirsin.', live: 'KULLANIMA AÇIK', building: 'GELİŞTİRİLİYOR', pilot: 'PİLOT', related: 'Diğer Odivon ürünleri', all: 'Tüm ürünler', subject: 'hakkında bilgi talebi', deckLabel: 'ÜRÜN SUNUMU', deckTitle: 'Demo ve satış sunumu', deckText: 'Ürünü ekibinize veya müşterinize anlatmak için hazır sunum: ihtiyaçlar, çözüm, öne çıkan özellikler, demo akışı ve iletişim.', deckOpen: 'Sunumu aç', deckPdf: 'PDF indir', deckPdfOther: 'English PDF' },
+  en: { why: 'Why it matters', highlights: 'Highlights', demo: 'Try the demo', contact: 'Request a quote or info', noDemo: 'This product is in development. Write to us to hear when it is ready.', live: 'AVAILABLE', building: 'IN DEVELOPMENT', pilot: 'PILOT', related: 'More Odivon products', all: 'All products', subject: 'information request', deckLabel: 'PRODUCT PRESENTATION', deckTitle: 'Demo and sales presentation', deckText: 'A ready-made deck to present the product to your team or customers: challenges, solution, key features, demo flow and contact.', deckOpen: 'Open presentation', deckPdf: 'Download PDF', deckPdfOther: 'Türkçe PDF' },
 } as const;
 
 export function ProductDetail({ id }: { id: string }) {
@@ -40,6 +41,7 @@ export function ProductDetail({ id }: { id: string }) {
           {product.demoUrl
             ? <a className="button" href={withPartnerRef(product.demoUrl, partnerRef)} target="_blank" rel="noopener noreferrer">{t.demo}<ArrowUpRight size={18} /></a>
             : <p className="dialog-pending"><Clock3 size={17} />{t.noDemo}</p>}
+          <Link className="text-link" href={`/urunler/${product.id}/sunum`}>{t.deckOpen}<Presentation size={18} /></Link>
           <a className="text-link" href={mailto}>{t.contact}<ArrowRight size={18} /></a>
         </div>
       </div>
@@ -50,6 +52,18 @@ export function ProductDetail({ id }: { id: string }) {
       <div>
         <h2>{t.highlights}</h2>
         <ul className="dialog-features">{product.features[locale].map(feature => <li key={feature}><Check size={17} />{feature}</li>)}</ul>
+      </div>
+    </section>
+    <section className="product-deck" aria-labelledby="deck-title">
+      <div className="product-deck-copy">
+        <span className="portfolio-kicker"><Presentation size={15} />{t.deckLabel}</span>
+        <h2 id="deck-title">{t.deckTitle}</h2>
+        <p>{t.deckText}</p>
+      </div>
+      <div className="product-deck-actions">
+        <Link className="button" href={`/urunler/${product.id}/sunum`}>{t.deckOpen}<ArrowUpRight size={18} /></Link>
+        <a className="outline-button" href={presentationPdf(product.id, locale)} download><Download size={17} />{t.deckPdf}</a>
+        <a className="outline-button" href={presentationPdf(product.id, locale === 'tr' ? 'en' : 'tr')} download><Download size={17} />{t.deckPdfOther}</a>
       </div>
     </section>
     <section className="product-page-related" aria-labelledby="related-title">
