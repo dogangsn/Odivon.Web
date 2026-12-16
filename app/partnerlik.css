@@ -111,3 +111,10 @@
   .partner-stats>div{padding:16px}
 }
 @media(prefers-reduced-motion:reduce){.partner-product-list a:hover{transform:none}}
+
+/* Header menu link to the sales partner program */
+.header nav a{white-space:nowrap}
+.header nav .nav-partner{display:inline-flex;align-items:center;gap:7px}
+@media(max-width:1180px){.header nav .nav-home{display:none}}
+.nav-badge{display:inline-grid;place-items:center;height:20px;padding:0 7px;border-radius:999px;background:var(--primary);color:var(--background);font-size:11px;font-weight:700;letter-spacing:0;line-height:1}
+@media(max-width:760px){.header nav .nav-partner{gap:5px}.nav-badge{height:18px;padding:0 6px;font-size:10px}}
