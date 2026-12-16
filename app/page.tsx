@@ -62,7 +62,7 @@ export default function Home() {
       <div className="principles">{t.principles.map(([title, body], i) => <article key={title} data-reveal style={{ '--reveal-delay': `${i * 110}ms` } as CSSProperties}><div className="principle-top">{[<Focus key="focus" />, <Layers3 key="layers" />, <MoveUpRight key="move" />][i]}<span>0{i + 1}</span></div><h3>{title}</h3><p>{body}</p></article>)}</div>
     </section>
     <section className="catalogue-callout partner-callout wrap" aria-labelledby="home-partner" data-reveal>
-      <div><span className="section-label">{locale === 'tr' ? 'PARTNERLİK PROGRAMI' : 'PARTNER PROGRAM'}</span><h2 id="home-partner">{locale === 'tr' ? 'İşletmelere Odivon’u önerin; her abonelik ödemesinden %25 kazanın.' : 'Recommend Odivon to businesses and earn 25% of every subscription payment.'}</h2></div>
+      <div><span className="section-label">{locale === 'tr' ? 'SATIŞ ORTAKLIĞI PROGRAMI' : 'SALES PARTNER PROGRAM'}</span><h2 id="home-partner">{locale === 'tr' ? 'İşletmelere Odivon’u önerin; her abonelik ödemesinden %25 kazanın.' : 'Recommend Odivon to businesses and earn 25% of every subscription payment.'}</h2></div>
       <Link className="button" href="/partnerlik">{locale === 'tr' ? 'Programı incele' : 'See the program'}<ArrowRight size={18} /></Link>
     </section>
     <section id="iletisim" className="contact-section">
