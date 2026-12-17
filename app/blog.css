@@ -1,0 +1,50 @@
+/* Blog index (/blog) and posts (/blog/[slug]). Posts reuse the legal-page
+   layout (hero, sticky table of contents, readable body) from compliance.css. */
+.blog-page{padding-block:48px 110px}
+.blog-hero{max-width:980px}
+.blog-topics{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.blog-topics span,.blog-rss{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid var(--border);border-radius:999px;font-size:12.5px;color:var(--muted);background:var(--surface)}
+.blog-rss:hover{color:var(--primary);border-color:var(--primary)}
+.blog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding-top:46px}
+.blog-card{display:flex;flex-direction:column;padding:28px;border-radius:22px;border:1px solid var(--border);background:linear-gradient(145deg,var(--surface),var(--subtle));transition:transform .3s,border-color .3s,box-shadow .3s}
+.blog-card:hover{transform:translateY(-6px);border-color:var(--primary);box-shadow:0 24px 54px #0002}
+.blog-card-meta{display:flex;justify-content:space-between;gap:12px;font-size:12px;letter-spacing:.6px;color:var(--muted)}
+.blog-card-meta span{color:var(--primary);text-transform:uppercase;letter-spacing:1.2px}
+.blog-card h2,.blog-card h3{font-size:clamp(21px,1.9vw,26px);line-height:1.25;letter-spacing:-.7px;font-weight:600;margin:34px 0 12px}
+.blog-card h2 a:hover,.blog-card h3 a:hover{color:var(--primary)}
+.blog-card p{font-size:14.5px;line-height:1.7;margin:0 0 22px}
+.blog-card-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12.5px;color:var(--muted)}
+.blog-card-foot a{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:650;color:var(--primary);white-space:nowrap}
+.blog-cta{display:flex;justify-content:space-between;align-items:center;gap:40px;margin-top:70px;padding:44px;border-radius:24px;border:1px solid var(--border);background:radial-gradient(ellipse at 100% 0%,#a77eff22,transparent 60%),var(--surface)}
+.blog-cta h2{font-size:clamp(28px,3vw,42px);letter-spacing:-1.4px;margin:12px 0 10px}
+.blog-cta p{margin:0;max-width:620px;font-size:15.5px;line-height:1.7}
+.blog-cta .button{flex-shrink:0;border-radius:999px}
+.blog-cta-inline{margin-top:20px;padding:32px;flex-direction:column;align-items:flex-start;gap:20px}
+.blog-cta-inline h2{font-size:24px;letter-spacing:-.6px;margin:0 0 8px}
+.blog-cta-actions{display:flex;flex-wrap:wrap;gap:10px}
+.blog-body a{color:var(--primary);text-decoration:underline;text-underline-offset:3px}
+.blog-body a.button{color:var(--button-text);text-decoration:none}
+.blog-body strong{color:var(--foreground);font-weight:650}
+.blog-faq details{border:1px solid var(--border);border-radius:14px;padding:4px 18px;margin-bottom:10px;background:var(--surface)}
+.blog-faq summary{cursor:pointer;padding:12px 0;font-weight:600;font-size:15.5px;color:var(--foreground)}
+.blog-faq details p{margin:0 0 14px}
+.legal-toc .blog-side-product{display:grid;gap:4px;margin-top:22px;padding:18px;border-radius:16px;border:1px solid var(--border);background:linear-gradient(145deg,var(--surface),var(--subtle));transition:border-color .2s}
+.legal-toc .blog-side-product:hover{border-color:var(--primary)}
+.blog-side-product span{font-size:11px;letter-spacing:1.4px;color:var(--muted)}
+.blog-side-product strong{font-size:18px;letter-spacing:-.4px}
+.blog-side-product small{font-size:13px;color:var(--muted);line-height:1.5}
+.blog-side-product em{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-style:normal;font-size:13px;font-weight:650;color:var(--primary)}
+.blog-more{margin-top:50px;padding-top:40px;border-top:1px solid var(--border)}
+.blog-more .home-products-heading h2{margin:0;font-size:clamp(28px,3vw,40px)}
+.blog-more .blog-grid{padding-top:0}
+.product-blog{padding-block:40px;border-top:1px solid var(--border)}
+.product-blog .home-products-heading h2{margin:0}
+.product-blog .blog-grid{padding-top:0}
+@media(max-width:1100px){.blog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.legal-toc .blog-side-product{display:none}}
+@media(max-width:760px){
+  .blog-page{padding-block:28px 80px}
+  .blog-grid{grid-template-columns:1fr}
+  .blog-cta{flex-direction:column;align-items:flex-start;padding:28px}
+  .header nav{overflow-x:auto;scrollbar-width:none;gap:16px;justify-content:flex-start}
+  .header nav a{white-space:nowrap}
+}

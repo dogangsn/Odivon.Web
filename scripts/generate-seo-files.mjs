@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { site, sitePages } from '../lib/site.ts';
 import { products } from '../lib/products.ts';
 import { pageMeta } from '../lib/page-meta.ts';
+import { blogPosts } from '../lib/blog-posts.ts';
 
 const out = name => fileURLToPath(new URL(`../public/${name}`, import.meta.url));
 const today = site.contentUpdated;
@@ -28,15 +29,44 @@ writeFileSync(out('robots.txt'), [
 
 const productPages = products.map(p => ({ path: `/urunler/${p.id}`, priority: p.status === 'available' ? 0.8 : 0.5, changefreq: 'monthly' }));
 const deckPages = products.map(p => ({ path: `/urunler/${p.id}/sunum`, priority: 0.4, changefreq: "monthly" }));
-const urls = [...sitePages, ...productPages, ...deckPages].map(page => [
+const postPages = blogPosts.map(p => ({ path: `/blog/${p.slug}`, priority: 0.7, changefreq: 'monthly', lastmod: p.updated }));
+const urls = [...sitePages, ...productPages, ...deckPages, ...postPages].map(page => [
   '  <url>',
   `    <loc>${abs(page.path)}</loc>`,
-  `    <lastmod>${today}</lastmod>`,
+  `    <lastmod>${page.lastmod ?? today}</lastmod>`,
   `    <changefreq>${page.changefreq}</changefreq>`,
   `    <priority>${page.priority.toFixed(1)}</priority>`,
   '  </url>',
 ].join('\n'));
 writeFileSync(out('sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
+
+// RSS feed of the blog (linked from /blog and <head>), newest first.
+const xml = text => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const rssDate = iso => new Date(`${iso}T09:00:00+03:00`).toUTCString();
+writeFileSync(out('rss.xml'), [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+  '<channel>',
+  '  <title>Odivon Blog</title>',
+  `  <link>${site.url}/blog</link>`,
+  `  <atom:link href="${site.url}/rss.xml" rel="self" type="application/rss+xml"/>`,
+  `  <description>${xml(pageMeta['/blog'].tr.description)}</description>`,
+  '  <language>tr-TR</language>',
+  ...(blogPosts.length ? [`  <lastBuildDate>${rssDate(blogPosts.map(p => p.updated).sort().at(-1))}</lastBuildDate>`] : []),
+  ...blogPosts.map(p => [
+    '  <item>',
+    `    <title>${xml(p.title)}</title>`,
+    `    <link>${site.url}/blog/${p.slug}</link>`,
+    `    <guid isPermaLink="true">${site.url}/blog/${p.slug}</guid>`,
+    `    <pubDate>${rssDate(p.published)}</pubDate>`,
+    `    <category>${xml(p.category)}</category>`,
+    `    <description>${xml(p.description)}</description>`,
+    '  </item>',
+  ].join('\n')),
+  '</channel>',
+  '</rss>',
+  '',
+].join('\n'));
 
 const page = p => `${site.url}/urunler/${p.id}`;
 const link = p => p.demoUrl ?? page(p);
@@ -67,6 +97,10 @@ writeFileSync(out('llms.txt'), [
   '',
   ...upcoming.map(line),
   '',
+  '## Blog (Turkish guides)',
+  '',
+  ...blogPosts.map(p => `- [${p.title}](${site.url}/blog/${p.slug}): ${p.description}`),
+  '',
   '## Türkçe özet',
   '',
   `${pageMeta['/'].tr.description} Her ürün kendi demosuyla ayrı bir web uygulamasıdır. İletişim: ${site.email}, ${site.phone}, ${site.address.full}`,
@@ -75,4 +109,4 @@ writeFileSync(out('llms.txt'), [
   '',
 ].join('\n'));
 
-console.log(`SEO files written: robots.txt, sitemap.xml (${sitePages.length + productPages.length + deckPages.length} URLs), llms.txt (${products.length} products)`);
+console.log(`SEO files written: robots.txt, sitemap.xml (${urls.length} URLs), rss.xml (${blogPosts.length} posts), llms.txt (${products.length} products)`);

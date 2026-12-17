@@ -32,6 +32,7 @@ Odivon builds independent, ready-to-use cloud (SaaS) products for specific indus
 
 - [Odivon — Cloud software products for businesses](https://odivon.com/): Odivon builds ready-to-use cloud software for hair salons, gyms, veterinary clinics, car rental, driving schools, parking, invoicing and ERP.
 - [Products — Odivon cloud software](https://odivon.com/urunler): OdivonERP, OdivonGYM, OdivonFaturaPro, OdivonVET and more. Explore the Odivon product family and try the live applications.
+- [Blog — Business software guides | Odivon](https://odivon.com/blog): Guides (in Turkish) on choosing software and going digital for salons, gyms, veterinary clinics, car rental, invoicing and fire safety.
 - [Sales Partner Program — Recommend Odivon, earn 25%](https://odivon.com/partnerlik): The Odivon sales partner program: earn 25% of every subscription payment from the businesses you bring, for as long as they stay. Apply as an individual or a company.
 - [Privacy Policy — Odivon](https://odivon.com/gizlilik-politikasi): Learn which personal data the Odivon website processes, why, how cookies are used and what your rights are.
 - [Terms of Use — Odivon](https://odivon.com/kullanim-sartlari): The terms that apply when you use the Odivon website and product demos.
@@ -67,6 +68,16 @@ Odivon builds independent, ready-to-use cloud (SaaS) products for specific indus
 - [OdivonPayFair](https://odivon.com/urunler/odivon-pay-fair): Make equivalent-work groups, pay gaps and remediation actions visible in a controlled analytics workspace. (Pay transparency; for HR, compensation and leadership teams)
 - [OdivonCargoDocs](https://odivon.com/urunler/odivon-cargo-docs): Manage transport orders, parties, cargo data and evidence documents in one shipment file. (Digital freight documents; for carriers, logistics operators and cargo owners)
 - [OdivonCyberReady](https://odivon.com/urunler/odivon-cyber-ready): Build an auditable security file linking SBOMs, vulnerabilities, risks and remediation to product versions. (Product cybersecurity; for connected-product manufacturers and software teams)
+
+## Blog (Turkish guides)
+
+- [Kuaför programı nasıl seçilir? Salon yazılımında aranacak 9 özellik](https://odivon.com/blog/kuafor-programi-nasil-secilir): Kuaför ve güzellik salonu için program seçerken randevu takvimi, online randevu, kasa, prim ve boya formülü arşivi gibi hangi özelliklere bakmalısınız? Adım adım rehber.
+- [Online randevu sistemi ile gelmeyen müşteriyi azaltmanın 7 yolu](https://odivon.com/blog/online-randevu-sistemi-gelmeyen-musteri): Randevuya gelmeyen müşteri boş koltuk ve kayıp ciro demek. Online randevu, hatırlatma, ön ödeme ve iptal kuralı ile no-show oranını düşürmenin pratik yolları.
+- [Spor salonu üye takibi nasıl yapılır? Excel’den yazılıma geçiş rehberi](https://odivon.com/blog/spor-salonu-uye-takibi): Spor salonu ve kulüplerde üyelik, seans, antrenman ve ödeme takibini düzene sokmak için adım adım rehber: hangi verileri tutmalı, ne zaman yazılıma geçmeli?
+- [Veteriner klinik programı: hasta, aşı ve randevu takibini dijitale taşımak](https://odivon.com/blog/veteriner-klinik-programi-secimi): Veteriner kliniklerinde hasta kartı, aşı takvimi, muayene, laboratuvar ve stok takibini tek programda toplamanın faydaları ve program seçerken sorulacak sorular.
+- [Rent a car filo yönetimi: müsaitlik, bakım ve teslim takibi rehberi](https://odivon.com/blog/rent-a-car-filo-yonetimi): Araç kiralama firmalarında çift rezervasyonu, kaçan bakımları ve karışan teslim/iade süreçlerini önlemek için filo yönetimi nasıl kurulmalı? Rent a car programı rehberi.
+- [Proforma fatura nedir? Faturadan farkı ve nasıl hazırlanır?](https://odivon.com/blog/proforma-fatura-nedir): Proforma fatura nedir, ne işe yarar, normal faturadan farkı nedir ve içinde hangi bilgiler olmalı? Teklif, ön ödeme ve ihracatta proforma kullanımına dair sade rehber.
+- [Yangın söndürücü bakım takibi: periyotlar, etiket ve dijital kayıt](https://odivon.com/blog/yangin-sondurucu-bakim-takibi): Yangın tüpü bakımı ne sıklıkla yapılır, bakım etiketi neden önemli, servis firmaları yüzlerce tüpü nasıl takip eder? QR kodlu dijital bakım takibine geçiş rehberi.
 
 ## Türkçe özet
 

@@ -27,7 +27,7 @@ export const site = {
   // Official profiles (LinkedIn, Instagram, X, YouTube...). TODO: add real URLs.
   sameAs: [] as string[],
   // <lastmod> in sitemap.xml. Update it when page content changes.
-  contentUpdated: '2026-12-16',
+  contentUpdated: '2026-12-17',
   // Date shown on the legal pages. Update it whenever the texts change.
   legalUpdated: '2026-12-16',
   // TODO: replace with the registered company details (KVKK data controller).
@@ -44,6 +44,7 @@ export const site = {
 export const sitePages: readonly { path: string; priority: number; changefreq: string }[] = [
   { path: '/', priority: 1.0, changefreq: 'weekly' },
   { path: '/urunler', priority: 0.9, changefreq: 'weekly' },
+  { path: '/blog', priority: 0.8, changefreq: 'weekly' },
   { path: '/partnerlik', priority: 0.7, changefreq: 'monthly' },
   { path: '/gizlilik-politikasi', priority: 0.3, changefreq: 'yearly' },
   { path: '/kullanim-sartlari', priority: 0.3, changefreq: 'yearly' },

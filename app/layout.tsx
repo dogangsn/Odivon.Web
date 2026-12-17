@@ -7,6 +7,7 @@ import './motion.css';
 import './compliance.css';
 import './partnerlik.css';
 import './presentation.css';
+import './blog.css';
 import { SiteShell } from '@/components/site-shell';
 import { pageMeta } from '@/lib/page-meta';
 import { site } from '@/lib/site';

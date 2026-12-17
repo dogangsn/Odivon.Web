@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Odivon Blog</title>
+  <link>https://odivon.com/blog</link>
+  <atom:link href="https://odivon.com/rss.xml" rel="self" type="application/rss+xml"/>
+  <description>Kuaför, güzellik merkezi, spor salonu, veteriner, rent a car, fatura ve iş güvenliği için yazılım seçimi, dijitalleşme ve verimlilik rehberleri.</description>
+  <language>tr-TR</language>
+  <lastBuildDate>Thu, 17 Dec 2026 06:00:00 GMT</lastBuildDate>
+  <item>
+    <title>Kuaför programı nasıl seçilir? Salon yazılımında aranacak 9 özellik</title>
+    <link>https://odivon.com/blog/kuafor-programi-nasil-secilir</link>
+    <guid isPermaLink="true">https://odivon.com/blog/kuafor-programi-nasil-secilir</guid>
+    <pubDate>Thu, 17 Dec 2026 06:00:00 GMT</pubDate>
+    <category>Kuaför ve güzellik</category>
+    <description>Kuaför ve güzellik salonu için program seçerken randevu takvimi, online randevu, kasa, prim ve boya formülü arşivi gibi hangi özelliklere bakmalısınız? Adım adım rehber.</description>
+  </item>
+  <item>
+    <title>Online randevu sistemi ile gelmeyen müşteriyi azaltmanın 7 yolu</title>
+    <link>https://odivon.com/blog/online-randevu-sistemi-gelmeyen-musteri</link>
+    <guid isPermaLink="true">https://odivon.com/blog/online-randevu-sistemi-gelmeyen-musteri</guid>
+    <pubDate>Thu, 17 Dec 2026 06:00:00 GMT</pubDate>
+    <category>Randevu yönetimi</category>
+    <description>Randevuya gelmeyen müşteri boş koltuk ve kayıp ciro demek. Online randevu, hatırlatma, ön ödeme ve iptal kuralı ile no-show oranını düşürmenin pratik yolları.</description>
+  </item>
+  <item>
+    <title>Spor salonu üye takibi nasıl yapılır? Excel’den yazılıma geçiş rehberi</title>
+    <link>https://odivon.com/blog/spor-salonu-uye-takibi</link>
+    <guid isPermaLink="true">https://odivon.com/blog/spor-salonu-uye-takibi</guid>
+    <pubDate>Thu, 17 Dec 2026 06:00:00 GMT</pubDate>
+    <category>Spor salonu</category>
+    <description>Spor salonu ve kulüplerde üyelik, seans, antrenman ve ödeme takibini düzene sokmak için adım adım rehber: hangi verileri tutmalı, ne zaman yazılıma geçmeli?</description>
+  </item>
+  <item>
+    <title>Veteriner klinik programı: hasta, aşı ve randevu takibini dijitale taşımak</title>
+    <link>https://odivon.com/blog/veteriner-klinik-programi-secimi</link>
+    <guid isPermaLink="true">https://odivon.com/blog/veteriner-klinik-programi-secimi</guid>
+    <pubDate>Thu, 17 Dec 2026 06:00:00 GMT</pubDate>
+    <category>Veteriner</category>
+    <description>Veteriner kliniklerinde hasta kartı, aşı takvimi, muayene, laboratuvar ve stok takibini tek programda toplamanın faydaları ve program seçerken sorulacak sorular.</description>
+  </item>
+  <item>
+    <title>Rent a car filo yönetimi: müsaitlik, bakım ve teslim takibi rehberi</title>
+    <link>https://odivon.com/blog/rent-a-car-filo-yonetimi</link>
+    <guid isPermaLink="true">https://odivon.com/blog/rent-a-car-filo-yonetimi</guid>
+    <pubDate>Thu, 17 Dec 2026 06:00:00 GMT</pubDate>
+    <category>Rent a car</category>
+    <description>Araç kiralama firmalarında çift rezervasyonu, kaçan bakımları ve karışan teslim/iade süreçlerini önlemek için filo yönetimi nasıl kurulmalı? Rent a car programı rehberi.</description>
+  </item>
+  <item>
+    <title>Proforma fatura nedir? Faturadan farkı ve nasıl hazırlanır?</title>
+    <link>https://odivon.com/blog/proforma-fatura-nedir</link>
+    <guid isPermaLink="true">https://odivon.com/blog/proforma-fatura-nedir</guid>
+    <pubDate>Thu, 17 Dec 2026 06:00:00 GMT</pubDate>
+    <category>Fatura ve finans</category>
+    <description>Proforma fatura nedir, ne işe yarar, normal faturadan farkı nedir ve içinde hangi bilgiler olmalı? Teklif, ön ödeme ve ihracatta proforma kullanımına dair sade rehber.</description>
+  </item>
+  <item>
+    <title>Yangın söndürücü bakım takibi: periyotlar, etiket ve dijital kayıt</title>
+    <link>https://odivon.com/blog/yangin-sondurucu-bakim-takibi</link>
+    <guid isPermaLink="true">https://odivon.com/blog/yangin-sondurucu-bakim-takibi</guid>
+    <pubDate>Thu, 17 Dec 2026 06:00:00 GMT</pubDate>
+    <category>İş güvenliği</category>
+    <description>Yangın tüpü bakımı ne sıklıkla yapılır, bakım etiketi neden önemli, servis firmaları yüzlerce tüpü nasıl takip eder? QR kodlu dijital bakım takibine geçiş rehberi.</description>
+  </item>
+</channel>
+</rss>

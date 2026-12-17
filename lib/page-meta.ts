@@ -35,6 +35,16 @@ export const pageMeta: Record<string, Record<Locale, PageMeta>> = {
       description: 'The Odivon sales partner program: earn 25% of every subscription payment from the businesses you bring, for as long as they stay. Apply as an individual or a company.',
     },
   },
+  '/blog': {
+    tr: {
+      title: 'Blog — İşletme yazılımı rehberleri | Odivon',
+      description: 'Kuaför, güzellik merkezi, spor salonu, veteriner, rent a car, fatura ve iş güvenliği için yazılım seçimi, dijitalleşme ve verimlilik rehberleri.',
+    },
+    en: {
+      title: 'Blog — Business software guides | Odivon',
+      description: 'Guides (in Turkish) on choosing software and going digital for salons, gyms, veterinary clinics, car rental, invoicing and fire safety.',
+    },
+  },
   '/gizlilik-politikasi': {
     tr: {
       title: 'Gizlilik Politikası ve KVKK Aydınlatma Metni — Odivon',
@@ -63,8 +73,13 @@ export const notFoundMeta: Record<Locale, PageMeta> = {
 };
 
 // Title and description for any route, including product pages.
-export function metaFor(path: string, locale: Locale, catalogue: { id: string; name: string; description: Record<Locale, string>; category: Record<Locale, string> }[], keywords: Record<string, Record<Locale, string>>): PageMeta {
+// Blog posts are Turkish only, so their meta is the same in both languages.
+export function metaFor(path: string, locale: Locale, catalogue: { id: string; name: string; description: Record<Locale, string>; category: Record<Locale, string> }[], keywords: Record<string, Record<Locale, string>>, posts: { slug: string; title: string; description: string }[] = []): PageMeta {
   if (pageMeta[path]) return pageMeta[path][locale];
+  if (path.startsWith('/blog/')) {
+    const post = posts.find(p => p.slug === path.slice('/blog/'.length));
+    return post ? { title: `${post.title} | Odivon Blog`, description: post.description } : notFoundMeta[locale];
+  }
   const deck = path.startsWith('/urunler/') && path.endsWith('/sunum');
   const slug = path.slice('/urunler/'.length, deck ? -'/sunum'.length : undefined);
   const product = path.startsWith('/urunler/') ? catalogue.find(p => p.id === slug) : undefined;
