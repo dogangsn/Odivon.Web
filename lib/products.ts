@@ -122,13 +122,14 @@ export const products = localized<Product[]>([
     outcome: { tr: 'Arama, fiyat ve rezervasyon verilerine uygun entegrasyon yoluyla erişin.', en: 'Access search, pricing and booking data through the integration path that fits your workflow.' },
     features: { tr: ['Search API ve XML-Gate seçenekleri', 'Otel arama, fiyat ve rezervasyon akışları', 'B2B referans verisi entegrasyonu'], en: ['Search API and XML-Gate options', 'Hotel search, pricing and booking flows', 'B2B reference-data integration'] },
   },
-  {
-    id: 'odivon-ikimiz', name: 'Odivon ikimiz', symbol: 'together', status: 'available', demoUrl: 'https://ikimiz.odivon.com',
-    category: { tr: 'Yaşam & ilişkiler', en: 'Lifestyle & relationships' }, audience: { tr: 'Birlikte daha çok keşfetmek isteyen çiftler için', en: 'For couples who want to discover more together' },
-    description: { tr: 'Ortak eşleşmeler, günlük küçük görevler ve buluşma fikirleriyle rutine yeni bir enerji katın.', en: 'Bring new energy to your routine with shared matches, daily prompts and date ideas.' },
-    outcome: { tr: 'Birlikte geçirdiğiniz zamana konuşacak ve deneyecek yeni şeyler ekleyin.', en: 'Find new things to talk about and try together.' },
-    features: { tr: ['Secret Match ile ortak seçimler', 'Günlük görevler ve çift testleri', 'Buluşma fikirleri ve ortak istek listesi'], en: ['Shared choices through Secret Match', 'Daily prompts and couple quizzes', 'Date ideas and a shared wish list'] },
-  },
+  // Odivon ikimiz ürünlerden geçici olarak gizlendi (2026-12-19). Geri açmak için yorumları kaldırın.
+  // {
+  //   id: 'odivon-ikimiz', name: 'Odivon ikimiz', symbol: 'together', status: 'available', demoUrl: 'https://ikimiz.odivon.com',
+  //   category: { tr: 'Yaşam & ilişkiler', en: 'Lifestyle & relationships' }, audience: { tr: 'Birlikte daha çok keşfetmek isteyen çiftler için', en: 'For couples who want to discover more together' },
+  //   description: { tr: 'Ortak eşleşmeler, günlük küçük görevler ve buluşma fikirleriyle rutine yeni bir enerji katın.', en: 'Bring new energy to your routine with shared matches, daily prompts and date ideas.' },
+  //   outcome: { tr: 'Birlikte geçirdiğiniz zamana konuşacak ve deneyecek yeni şeyler ekleyin.', en: 'Find new things to talk about and try together.' },
+  //   features: { tr: ['Secret Match ile ortak seçimler', 'Günlük görevler ve çift testleri', 'Buluşma fikirleri ve ortak istek listesi'], en: ['Shared choices through Secret Match', 'Daily prompts and couple quizzes', 'Date ideas and a shared wish list'] },
+  // },
   {
     id: 'odivon-fgas', name: 'OdivonF-Gas', symbol: 'fgas', status: 'available', demoUrl: 'https://fgas.odivon.com',
     category: { tr: 'F-Gaz uyumluluğu', en: 'F-gas compliance' }, audience: { tr: 'Soğutma, iklimlendirme ve ısı pompası servisleri için', en: 'For refrigeration, HVAC and heat-pump service companies' },

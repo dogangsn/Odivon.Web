@@ -162,16 +162,17 @@ export const presentations = localized<Record<string, PresentationCopy>>({
       en: ['Search API versus XML-Gate', 'Hotel search and pricing flow', 'Booking creation flow', 'B2B reference-data integration'],
     },
   },
-  'odivon-ikimiz': {
-    pains: {
-      tr: ['Günlük rutin içinde birlikte yeni şey denemek zorlaşıyor', 'Ne yapacağımıza karar vermek tartışmaya dönüşüyor', 'İstekler ve fikirler bir yerde toplanmıyor'],
-      en: ['Trying new things together gets harder in the daily routine', 'Deciding what to do turns into a debate', 'Wishes and ideas are not kept in one place'],
-    },
-    demo: {
-      tr: ['Çift hesabını eşleştirme', 'Secret Match ile ortak seçimler', 'Günlük görev ve çift testi', 'Buluşma fikirleri ve ortak istek listesi'],
-      en: ['Pair the couple’s accounts', 'Shared choices with Secret Match', 'Daily prompt and couple quiz', 'Date ideas and shared wish list'],
-    },
-  },
+  // Odivon ikimiz ürünlerden geçici olarak gizlendi (2026-12-19). Geri açmak için yorumları kaldırın.
+  // 'odivon-ikimiz': {
+  //   pains: {
+  //     tr: ['Günlük rutin içinde birlikte yeni şey denemek zorlaşıyor', 'Ne yapacağımıza karar vermek tartışmaya dönüşüyor', 'İstekler ve fikirler bir yerde toplanmıyor'],
+  //     en: ['Trying new things together gets harder in the daily routine', 'Deciding what to do turns into a debate', 'Wishes and ideas are not kept in one place'],
+  //   },
+  //   demo: {
+  //     tr: ['Çift hesabını eşleştirme', 'Secret Match ile ortak seçimler', 'Günlük görev ve çift testi', 'Buluşma fikirleri ve ortak istek listesi'],
+  //     en: ['Pair the couple’s accounts', 'Shared choices with Secret Match', 'Daily prompt and couple quiz', 'Date ideas and shared wish list'],
+  //   },
+  // },
   'odivon-fgas': {
     pains: {
       tr: ['Sızıntı kontrol tarihleri ekipman bazında takip edilemiyor', 'Gaz alım, dolum ve geri kazanım hareketleri kâğıtta', 'Denetimde teknisyen kanıtı ve servis geçmişi aranıyor'],

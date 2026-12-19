@@ -11,7 +11,8 @@ import { products } from '@/lib/products';
 import { useScrollReveal } from '@/lib/use-scroll-reveal';
 
 const featuredIds = ['odivon-driving-school', 'odivon-park', 'odivon-rent-a-car'];
-const orbitIds = ['odivon-gym', 'odivon-farm', 'odivon-ikimiz'];
+// 'odivon-ikimiz' gizlendi; yerine OdivonVET gösteriliyor.
+const orbitIds = ['odivon-gym', 'odivon-farm', 'odivon-vet'];
 
 export default function Home() {
   useScrollReveal();

@@ -21,7 +21,6 @@ Odivon builds independent, ready-to-use cloud (SaaS) products for specific indus
 - For primary, LGS, YKS and KPSS learners: OdivonSchool, product page https://odivon.com/urunler/odivon-school, live app https://school.odivon.com
 - For application teams: OdivonAPI, product page https://odivon.com/urunler/odivon-api, live app https://api.odivon.com
 - For travel teams using SAMO: OdivonSamoInt, product page https://odivon.com/urunler/odivon-samo-int, live app https://samo.odivon.com
-- For couples who want to discover more together: Odivon ikimiz, product page https://odivon.com/urunler/odivon-ikimiz, live app https://ikimiz.odivon.com
 - For refrigeration, HVAC and heat-pump service companies: OdivonF-Gas, product page https://odivon.com/urunler/odivon-fgas, live app https://fgas.odivon.com
 - For food manufacturers, private labels and quality teams: OdivonFoodLabel, product page https://odivon.com/urunler/odivon-food-label, live app https://foodlabel.odivon.com
 - For fire-safety companies, facilities and field teams: OdivonFireSafe, product page https://odivon.com/urunler/odivon-fire-safe, live app https://firesafe.odivon.com
@@ -54,7 +53,6 @@ Odivon builds independent, ready-to-use cloud (SaaS) products for specific indus
 - [OdivonSchool](https://school.odivon.com): Study with exam-specific tests, explanatory solutions and progress tracking. (Education; for primary, LGS, YKS and KPSS learners)
 - [OdivonAPI](https://api.odivon.com): Explore APIs for health, economy and location data in one catalogue. (Developer tools; for application teams)
 - [OdivonSamoInt](https://samo.odivon.com): Connect SAMO data to customer-facing apps or B2B booking flows. (Travel technology; for travel teams using SAMO)
-- [Odivon ikimiz](https://ikimiz.odivon.com): Bring new energy to your routine with shared matches, daily prompts and date ideas. (Lifestyle & relationships; for couples who want to discover more together)
 - [OdivonF-Gas](https://fgas.odivon.com): Manage equipment, refrigerant movements, leak checks and technician evidence in one audit-ready flow. (F-gas compliance; for refrigeration, HVAC and heat-pump service companies)
 - [OdivonFoodLabel](https://foodlabel.odivon.com): Validate recipes, allergens, nutrition values and mandatory statements in one product record before print. (Food label management; for food manufacturers, private labels and quality teams)
 - [OdivonFireSafe](https://firesafe.odivon.com): Track periodic maintenance for extinguishers, cabinets and alarms with a QR-assisted field workflow. (Fire safety operations; for fire-safety companies, facilities and field teams)
@@ -98,7 +96,6 @@ Odivon; kuaför, spor salonu, veteriner, rent a car, sürücü kursu, otopark, e
 - [OdivonSchool](https://school.odivon.com): Eğitim. Sınava uygun testler, öğretici çözümler ve gelişim takibiyle çalışmayı daha hedefli hale getirin. Öne çıkanlar: Sınava ve seviyeye göre testler, Adım adım çözüm açıklamaları, Başarı ve eksik konu analizi.
 - [OdivonAPI](https://api.odivon.com): Geliştirici araçları. Sağlık, ekonomi ve konum verilerine yönelik API’leri tek katalogda keşfedin. Öne çıkanlar: Kategorilere ayrılmış API kataloğu, Hastane, eczane, banka ve istasyon verileri, Servis bazında kapsam ve erişim bilgileri.
 - [OdivonSamoInt](https://samo.odivon.com): Turizm teknolojisi. SAMO verilerini müşteri uygulamalarınıza veya B2B rezervasyon akışlarınıza bağlayın. Öne çıkanlar: Search API ve XML-Gate seçenekleri, Otel arama, fiyat ve rezervasyon akışları, B2B referans verisi entegrasyonu.
-- [Odivon ikimiz](https://ikimiz.odivon.com): Yaşam & ilişkiler. Ortak eşleşmeler, günlük küçük görevler ve buluşma fikirleriyle rutine yeni bir enerji katın. Öne çıkanlar: Secret Match ile ortak seçimler, Günlük görevler ve çift testleri, Buluşma fikirleri ve ortak istek listesi.
 - [OdivonF-Gas](https://fgas.odivon.com): F-Gaz uyumluluğu. Ekipman, gaz hareketi, sızıntı kontrolü ve teknisyen kanıtlarını tek denetim akışında yönetin. Öne çıkanlar: Ekipman ve gaz envanteri, Sızıntı kontrol planı, Denetime hazır servis kayıtları.
 - [OdivonFoodLabel](https://foodlabel.odivon.com): Gıda etiket yönetimi. Reçete, alerjen, besin değeri ve zorunlu beyanları baskıdan önce tek ürün kaydında doğrulayın. Öne çıkanlar: Reçete ve bileşen yönetimi, Alerjen kontrol motoru, Çok dilli etiket sürümleri.
 - [OdivonFireSafe](https://firesafe.odivon.com): Yangın güvenliği operasyonu. Söndürücü, dolap ve alarm varlıklarının periyodik bakımını QR destekli saha akışıyla izleyin. Öne çıkanlar: QR kimlikli varlık envanteri, Bakım ve ekip planlama, Müşteri raporu ve sertifika.
