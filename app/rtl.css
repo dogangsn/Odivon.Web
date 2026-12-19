@@ -1,0 +1,11 @@
+/* Right-to-left languages (Arabic). Layout mostly follows dir="rtl" through flex and grid;
+   these rules fix the pieces that use physical left/right positions. */
+html[dir=rtl] body *{letter-spacing:0!important}
+html[dir=rtl] .lucide-arrow-right,html[dir=rtl] .lucide-arrow-up-right,html[dir=rtl] .lucide-arrow-left{scale:-1 1}
+html[dir=rtl] .header nav a:after{transform-origin:right}
+html[dir=rtl] .brand{direction:ltr}
+html[dir=rtl] .preference-option{padding:10px 10px 10px 32px!important}
+@media(min-width:761px){
+  html[dir=rtl] .hero-art{right:auto;left:0}
+  html[dir=rtl] .hero-art-label{right:auto;left:9%}
+}

@@ -1,4 +1,6 @@
-export const messages = {
+import { localized } from './i18n.ts';
+
+const baseMessages = {
   tr: {
     lang: 'Dil seçimi', nav: 'Ana menü', home: 'Odivon ana sayfa', skip: 'İçeriğe geç',
     products: 'Ürünler', about: 'Hakkımızda', contact: 'İletişim', approach: 'Yaklaşımımız',
@@ -75,4 +77,20 @@ export const messages = {
   },
 } as const;
 
-export type Locale = keyof typeof messages;
+/** Languages written in the source files. The others are filled in at runtime from lib/translations/<code>.json. */
+export type BaseLocale = keyof typeof baseMessages;
+export const locales = ['tr', 'en', 'de', 'ru', 'ar', 'fr', 'es'] as const;
+export type Locale = (typeof locales)[number];
+export const isLocale = (value: unknown): value is Locale => typeof value === 'string' && (locales as readonly string[]).includes(value);
+/** Native name, English name and text direction for the language menu and <html dir>. */
+export const localeInfo: Record<Locale, { name: string; english: string; dir: 'ltr' | 'rtl'; intl: string }> = {
+  tr: { name: 'Türkçe', english: 'Turkish', dir: 'ltr', intl: 'tr-TR' },
+  en: { name: 'English', english: 'English', dir: 'ltr', intl: 'en-GB' },
+  de: { name: 'Deutsch', english: 'German', dir: 'ltr', intl: 'de-DE' },
+  ru: { name: 'Русский', english: 'Russian', dir: 'ltr', intl: 'ru-RU' },
+  ar: { name: 'العربية', english: 'Arabic', dir: 'rtl', intl: 'ar' },
+  fr: { name: 'Français', english: 'French', dir: 'ltr', intl: 'fr-FR' },
+  es: { name: 'Español', english: 'Spanish', dir: 'ltr', intl: 'es-ES' },
+};
+
+export const messages = localized(baseMessages) as unknown as Record<Locale, (typeof baseMessages)[BaseLocale]>;

@@ -16,6 +16,7 @@ npm run dev
 ```sh
 npx tsc --noEmit
 npm run build
+npm run i18n:check
 ```
 
 ## Routes and content
@@ -26,6 +27,10 @@ npm run build
 - `lib/products.ts`: the 12 founder-supplied product names. Add future products to this catalogue and supply verified bilingual descriptions, scope and `demoUrl` values.
 - `lib/messages.ts` and `lib/ui-messages.ts`: Turkish and English content.
 - `components/site-shell.tsx`: shared navigation, language selector and light/dark appearance.
+
+## Languages
+
+The site speaks 7 languages: Turkish, English, German, Russian, Arabic (right to left), French and Spanish. Turkish and English are written by hand as `{ tr, en }` pairs in the content files. The other five are translated from the English text: `lib/translations/<code>.json` maps each English string to its translation, and `lib/i18n.ts` fills the `de`, `ru`, `ar`, `fr` and `es` entries when a visitor picks that language (the file is downloaded only then). Static HTML stays Turkish. When you add or change English copy, add the same text to each translation file; `npm run i18n:check` lists anything missing and exits with an error until it is complete. Blog posts and presentation PDFs stay Turkish/English. `app/rtl.css` fixes layout for Arabic.
 
 Product readiness, detailed capabilities and demo URLs have not yet been supplied. No live demo endpoints are fabricated. Language and appearance preferences are stored in the visitor's browser.
 

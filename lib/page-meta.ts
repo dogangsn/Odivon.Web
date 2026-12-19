@@ -1,10 +1,11 @@
+import { localized } from './i18n.ts';
 import type { Locale } from './messages';
 
 type PageMeta = { title: string; description: string };
 
 // Titles and descriptions per route and language. Turkish is rendered into the
 // static HTML; the site shell swaps to English when the visitor picks it.
-export const pageMeta: Record<string, Record<Locale, PageMeta>> = {
+export const pageMeta = localized<Record<string, Record<Locale, PageMeta>>>({
   '/': {
     tr: {
       title: 'Odivon — İşletmeler için bulut yazılım ürünleri',
@@ -65,12 +66,14 @@ export const pageMeta: Record<string, Record<Locale, PageMeta>> = {
       description: 'The terms that apply when you use the Odivon website and product demos.',
     },
   },
-};
+});
 
-export const notFoundMeta: Record<Locale, PageMeta> = {
+export const notFoundMeta = localized<Record<Locale, PageMeta>>({
   tr: { title: 'Sayfa bulunamadı — Odivon', description: 'Aradığınız sayfa taşınmış ya da hiç var olmamış olabilir.' },
   en: { title: 'Page not found — Odivon', description: 'The page you are looking for may have moved or never existed.' },
-};
+});
+
+const deckWord = localized<Record<Locale, string>>({ tr: 'ürün sunumu', en: 'product presentation' });
 
 // Title and description for any route, including product pages.
 // Blog posts are Turkish only, so their meta is the same in both languages.
@@ -84,6 +87,6 @@ export function metaFor(path: string, locale: Locale, catalogue: { id: string; n
   const slug = path.slice('/urunler/'.length, deck ? -'/sunum'.length : undefined);
   const product = path.startsWith('/urunler/') ? catalogue.find(p => p.id === slug) : undefined;
   if (!product) return notFoundMeta[locale];
-  if (deck) return { title: `${product.name} ${locale === 'tr' ? 'ürün sunumu' : 'product presentation'} | Odivon`, description: product.description[locale] };
+  if (deck) return { title: `${product.name} ${deckWord[locale]} | Odivon`, description: product.description[locale] };
   return { title: `${product.name}: ${keywords[product.id]?.[locale] ?? product.category[locale]} | Odivon`, description: product.description[locale] };
 }

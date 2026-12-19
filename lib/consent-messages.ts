@@ -1,4 +1,7 @@
-export const consentMessages = {
+import { localized } from './i18n.ts';
+import type { BaseLocale, Locale } from './messages';
+
+const baseConsent = {
   tr: {
     title: 'Çerez tercihleri',
     text: 'Siteyi çalıştırmak için zorunlu tercihleri tarayıcında saklıyoruz. İzin verirsen, siteyi nasıl kullandığını anlamak için analitik çerezler de kullanırız.',
@@ -31,7 +34,10 @@ export const consentMessages = {
   },
 } as const;
 
-export const shellMessages = {
+const baseShell = {
   tr: { cta: 'Bize ulaşın', privacy: 'Gizlilik Politikası', terms: 'Kullanım Şartları', legalNav: 'Yasal bağlantılar', mailSubject: 'Odivon hakkında bilgi talebi' },
   en: { cta: 'Contact us', privacy: 'Privacy Policy', terms: 'Terms of Use', legalNav: 'Legal links', mailSubject: 'Odivon information request' },
 } as const;
+
+export const consentMessages = localized(baseConsent) as unknown as Record<Locale, (typeof baseConsent)[BaseLocale]>;
+export const shellMessages = localized(baseShell) as unknown as Record<Locale, (typeof baseShell)[BaseLocale]>;

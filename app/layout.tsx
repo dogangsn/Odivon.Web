@@ -8,6 +8,7 @@ import './compliance.css';
 import './partnerlik.css';
 import './presentation.css';
 import './blog.css';
+import './rtl.css';
 import { SiteShell } from '@/components/site-shell';
 import { pageMeta } from '@/lib/page-meta';
 import { site } from '@/lib/site';
@@ -73,14 +74,14 @@ const organizationJsonLd = {
       description: home.description,
       knowsAbout: site.sectors,
       sameAs: site.sameAs,
-      contactPoint: [{ '@type': 'ContactPoint', email: site.email, telephone: site.phone, contactType: 'customer support', availableLanguage: ['Turkish', 'English'] }],
+      contactPoint: [{ '@type': 'ContactPoint', email: site.email, telephone: site.phone, contactType: 'customer support', availableLanguage: ['Turkish', 'English', 'German', 'Russian', 'Arabic', 'French', 'Spanish'] }],
     },
     {
       '@type': 'WebSite',
       '@id': `${site.url}/#website`,
       name: site.name,
       url: site.url,
-      inLanguage: ['tr-TR', 'en'],
+      inLanguage: ['tr-TR', 'en', 'de', 'ru', 'ar', 'fr', 'es'],
       publisher: { '@id': `${site.url}/#organization` },
     },
   ],

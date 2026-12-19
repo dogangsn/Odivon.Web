@@ -88,7 +88,7 @@ function slidesFor(product: Product, locale: Locale, demoHref?: string) {
     <ul className="deck-contact">
       {product.demoUrl && demoHref && <li><span className="deck-icon"><ArrowUpRight /></span><div><small>{t.tryDemo}</small><a href={demoHref} target="_blank" rel="noopener noreferrer">{host(product.demoUrl)}</a></div></li>}
       <li><span className="deck-icon"><Mail /></span><div><small>{t.contact}</small><a href={`mailto:${site.email}`}>{site.email}</a></div></li>
-      <li><span className="deck-icon"><Phone /></span><div><small>{locale === 'tr' ? 'Telefon' : 'Phone'}</small><a href={site.phoneHref}>{site.phone}</a></div></li>
+      <li><span className="deck-icon"><Phone /></span><div><small>{t.phone}</small><a href={site.phoneHref}>{site.phone}</a></div></li>
       <li><span className="deck-icon"><Globe2 /></span><div><small>Web</small><a href={`${site.url}/urunler/${product.id}`}>{host(site.url)}/urunler/{product.id}</a></div></li>
     </ul>
   </> });

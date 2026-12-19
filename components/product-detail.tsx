@@ -9,17 +9,13 @@ import { presentationPdf } from '@/lib/product-presentations';
 import { products } from '@/lib/products';
 import { postsForProduct } from '@/lib/blog-posts';
 import { site } from '@/lib/site';
-import { ui } from '@/lib/ui-messages';
+import { ui, productDetailCopy } from '@/lib/ui-messages';
 import { usePartnerRef, withPartnerRef } from '@/lib/partner-ref';
 
-const copy = {
-  tr: { why: 'Ne kazandırır?', highlights: 'Öne çıkanlar', demo: 'Demoyu dene', contact: 'Teklif veya bilgi iste', noDemo: 'Bu ürün geliştirme aşamasında. Haber almak için bize yazabilirsin.', live: 'KULLANIMA AÇIK', building: 'GELİŞTİRİLİYOR', pilot: 'PİLOT', related: 'Diğer Odivon ürünleri', blog: 'Rehberler ve yazılar', blogAll: 'Tüm yazılar', all: 'Tüm ürünler', subject: 'hakkında bilgi talebi', deckLabel: 'ÜRÜN SUNUMU', deckTitle: 'Demo ve satış sunumu', deckText: 'Ürünü ekibinize veya müşterinize anlatmak için hazır sunum: ihtiyaçlar, çözüm, öne çıkan özellikler, demo akışı ve iletişim.', deckOpen: 'Sunumu aç', deckPdf: 'PDF indir', deckPdfOther: 'English PDF' },
-  en: { why: 'Why it matters', highlights: 'Highlights', demo: 'Try the demo', contact: 'Request a quote or info', noDemo: 'This product is in development. Write to us to hear when it is ready.', live: 'AVAILABLE', building: 'IN DEVELOPMENT', pilot: 'PILOT', related: 'More Odivon products', blog: 'Guides (in Turkish)', blogAll: 'All posts', all: 'All products', subject: 'information request', deckLabel: 'PRODUCT PRESENTATION', deckTitle: 'Demo and sales presentation', deckText: 'A ready-made deck to present the product to your team or customers: challenges, solution, key features, demo flow and contact.', deckOpen: 'Open presentation', deckPdf: 'Download PDF', deckPdfOther: 'Türkçe PDF' },
-} as const;
 
 export function ProductDetail({ id }: { id: string }) {
   const { locale } = usePreferences();
-  const t = copy[locale];
+  const t = productDetailCopy[locale];
   const u = ui[locale];
   const product = products.find(p => p.id === id)!;
   const Icon = productIcons[product.symbol];
@@ -64,8 +60,14 @@ export function ProductDetail({ id }: { id: string }) {
       </div>
       <div className="product-deck-actions">
         <Link className="button" href={`/urunler/${product.id}/sunum`}>{t.deckOpen}<ArrowUpRight size={18} /></Link>
-        <a className="outline-button" href={presentationPdf(product.id, locale)} download><Download size={17} />{t.deckPdf}</a>
-        <a className="outline-button" href={presentationPdf(product.id, locale === 'tr' ? 'en' : 'tr')} download><Download size={17} />{t.deckPdfOther}</a>
+        {locale === 'tr' || locale === 'en' ? <>
+          <a className="outline-button" href={presentationPdf(product.id, locale)} download><Download size={17} />{t.deckPdf}</a>
+          <a className="outline-button" href={presentationPdf(product.id, locale === 'tr' ? 'en' : 'tr')} download><Download size={17} />{t.deckPdfOther}</a>
+        </> : <>
+          {/* PDFs exist in Turkish and English only. */}
+          <a className="outline-button" href={presentationPdf(product.id, 'en')} download><Download size={17} />{productDetailCopy.tr.deckPdfOther}</a>
+          <a className="outline-button" href={presentationPdf(product.id, 'tr')} download><Download size={17} />{productDetailCopy.en.deckPdfOther}</a>
+        </>}
       </div>
     </section>
     {posts.length > 0 && <section className="product-blog" aria-labelledby="blog-title">

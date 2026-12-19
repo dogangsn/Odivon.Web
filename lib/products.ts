@@ -1,3 +1,4 @@
+import { localized } from './i18n.ts';
 import type { Locale } from './messages';
 
 type Copy = Record<Locale, string>;
@@ -15,7 +16,7 @@ export type Product = {
 };
 
 // Product copy is based on the public product pages and the implemented ERP portal.
-export const products: Product[] = [
+export const products = localized<Product[]>([
     {
     id: 'odivon-erp', name: 'OdivonERP', symbol: 'erp', status: 'available',  demoUrl: 'https://erp.odivon.com',
     category: { tr: 'Kurumsal platform', en: 'Enterprise platform' }, audience: { tr: 'Birden fazla Odivon ürünü kullanan ekipler için', en: 'For teams using multiple Odivon products' },
@@ -198,4 +199,4 @@ export const products: Product[] = [
     outcome: { tr: 'Plan hazırlama süresini azaltın, danışan ilerlemesini görünür kılın ve takip sürekliliğini artırın.', en: 'Reduce plan preparation time, make client progress visible and improve follow-up continuity.' },
     features: { tr: ['Danışan dosyası ve onam', 'Ölçüm ve ilerleme grafikleri', 'Beslenme planı, randevu ve paket'], en: ['Client records and consent', 'Measurements and progress charts', 'Meal plans, appointments and packages'] },
   }
-];
+]);

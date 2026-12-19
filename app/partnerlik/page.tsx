@@ -9,7 +9,7 @@ import { site } from '@/lib/site';
 import { ui } from '@/lib/ui-messages';
 import { useScrollReveal } from '@/lib/use-scroll-reveal';
 import { PARTNER_RATE, PARTNER_VAT, PARTNER_WAVE_ONE, PARTNER_WAVE_TWO, PRICING_MODULE, partnerCopy } from '@/lib/partner-content';
-import type { Locale } from '@/lib/messages';
+import { localeInfo, type Locale } from '@/lib/messages';
 
 type Plan = { id: string; name: string; monthly: number | null; yearly: number | null };
 type Pricing = { productId: string; plans: Plan[]; live: boolean };
@@ -25,7 +25,7 @@ const byId = (id: string) => products.find(p => p.id === id);
 const productName = (id: string) => byId(id)?.name ?? id;
 
 function money(value: number, locale: Locale) {
-  return new Intl.NumberFormat(locale === 'tr' ? 'tr-TR' : 'en-GB', { style: 'currency', currency: 'TRY', maximumFractionDigits: value < 100 ? 2 : 0 }).format(value);
+  return new Intl.NumberFormat(localeInfo[locale].intl, { style: 'currency', currency: 'TRY', maximumFractionDigits: value < 100 ? 2 : 0 }).format(value);
 }
 
 /** Commission on one payment: 25% of the amount excluding VAT. */

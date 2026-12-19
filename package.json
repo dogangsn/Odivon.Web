@@ -16,7 +16,8 @@
     "format": "oxfmt",
     "seo:generate": "node scripts/generate-seo-files.mjs",
     "check:links": "node scripts/check-links.mjs",
-    "presentations": "node scripts/generate-presentations.mjs"
+    "presentations": "node scripts/generate-presentations.mjs",
+    "i18n:check": "node scripts/i18n-check.mjs"
   },
   "dependencies": {
     "react": "19.2.6",

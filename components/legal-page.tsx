@@ -19,7 +19,7 @@ export function LegalPage({ doc }: { doc: Record<Locale, LegalDoc> }) {
       <small>{d.updated}</small>
     </header>
     <div className="legal-layout">
-      <nav className="legal-toc" aria-label={locale === 'tr' ? 'İçindekiler' : 'Contents'}>
+      <nav className="legal-toc" aria-label={ui[locale].contents}>
         <ol>{d.sections.map(section => <li key={section.id}><a href={`#${section.id}`}>{section.title}</a></li>)}</ol>
       </nav>
       <article className="legal-body">

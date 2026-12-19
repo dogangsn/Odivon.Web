@@ -1,3 +1,4 @@
+import { localized } from './i18n.ts';
 import type { Locale } from './messages';
 import { site } from './site';
 
@@ -9,7 +10,7 @@ export type LegalDoc = { eyebrow: string; title: string; intro: string; updated:
 const c = site.company;
 const updated = { tr: `Son güncelleme: ${site.legalUpdated}`, en: `Last updated: ${site.legalUpdated}` };
 
-export const privacy: Record<Locale, LegalDoc> = {
+export const privacy = localized<Record<Locale, LegalDoc>>({
   tr: {
     eyebrow: 'YASAL / GİZLİLİK',
     title: 'Gizlilik Politikası ve KVKK Aydınlatma Metni',
@@ -138,9 +139,9 @@ export const privacy: Record<Locale, LegalDoc> = {
       ] },
     ],
   },
-};
+});
 
-export const terms: Record<Locale, LegalDoc> = {
+export const terms = localized<Record<Locale, LegalDoc>>({
   tr: {
     eyebrow: 'YASAL / KULLANIM',
     title: 'Kullanım Şartları',
@@ -229,4 +230,4 @@ export const terms: Record<Locale, LegalDoc> = {
       ] },
     ],
   },
-};
+});

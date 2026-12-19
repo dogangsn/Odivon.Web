@@ -1,3 +1,4 @@
+import { localized } from './i18n.ts';
 import type { Locale } from './messages';
 
 // /partnerlik copy. Program rules mirror MainAPI modules/partners (rate, hold, payout threshold,
@@ -39,7 +40,7 @@ export type PartnerCopy = {
   submit: string; sending: string; sentTitle: string; sentText: string; error: string; rateLimited: string; invalid: string; required: string; optional: string;
 };
 
-export const partnerCopy: Record<Locale, PartnerCopy> = {
+export const partnerCopy = localized<Record<Locale, PartnerCopy>>({
   tr: {
     crumb: 'Satış ortaklığı', kicker: 'ODIVON SATIŞ ORTAKLIĞI PROGRAMI',
     title: 'Odivon’u önerin, her abonelik ödemesinden %25 kazanın.',
@@ -170,4 +171,4 @@ export const partnerCopy: Record<Locale, PartnerCopy> = {
     rateLimited: 'Too many attempts in a short time. Please try again in 10 minutes.',
     invalid: 'Please check the highlighted fields.', required: 'required', optional: 'optional',
   },
-};
+});

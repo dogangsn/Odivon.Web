@@ -1,9 +1,10 @@
+import { localized } from './i18n.ts';
 import type { Locale } from './messages';
 
 // Search phrases people type when looking for each kind of product. Used in
 // the product page title and H1 subtitle. Products without an entry fall back
 // to their category.
-export const productKeywords: Record<string, Record<Locale, string>> = {
+export const productKeywords: Record<string, Record<Locale, string>> = localized<Record<string, Record<Locale, string>>>({
   'odivon-erp': { tr: 'Kurumsal ERP ve ürün portalı', en: 'Enterprise ERP and product portal' },
   'odivon-gym': { tr: 'Spor salonu programı ve üye takip yazılımı', en: 'Gym management and member tracking software' },
   'odivon-fatura-pro': { tr: 'Online fatura ve proforma programı', en: 'Online invoice and pro forma generator' },
@@ -24,4 +25,4 @@ export const productKeywords: Record<string, Record<Locale, string>> = {
   'odivon-fire-safe': { tr: 'Yangın söndürücü bakım takip programı', en: 'Fire extinguisher maintenance tracking software' },
   'odivon-kids': { tr: 'Kreş ve anaokulu yönetim programı', en: 'Nursery and preschool management software' },
   'odivon-diet': { tr: 'Diyetisyen programı ve danışan takibi', en: 'Dietitian software and client tracking' },
-};
+});

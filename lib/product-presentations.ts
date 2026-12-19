@@ -1,4 +1,5 @@
-import type { Locale } from './messages';
+import { localized } from './i18n.ts';
+import type { BaseLocale, Locale } from './messages';
 
 // Sales and demo presentation content per product. Product name, category,
 // audience, description, outcome and features come from lib/products.ts; this
@@ -10,7 +11,7 @@ export type PresentationCopy = {
   demo: Record<Locale, readonly [string, string, string, string]>;
 };
 
-export const presentations: Record<string, PresentationCopy> = {
+export const presentations = localized<Record<string, PresentationCopy>>({
   'odivon-erp': {
     pains: {
       tr: ['Her ürün için ayrı giriş, ayrı şifre ve ayrı adres', 'Hangi modülün lisanslı olduğu ekipçe bilinmiyor', 'Birden fazla şirkette çalışan kullanıcılar sürekli hesap değiştiriyor'],
@@ -271,10 +272,10 @@ export const presentations: Record<string, PresentationCopy> = {
       en: ['Client record and consent', 'Enter measurements and view progress charts', 'Prepare a meal plan', 'Appointments and package tracking'],
     },
   },
-};
+});
 
 // Shared slides, the same for every product.
-export const presentationCopy = {
+const basePresentationCopy = {
   tr: {
     deck: 'Ürün sunumu',
     pains: 'Bugün yaşanan zorluklar',
@@ -296,6 +297,7 @@ export const presentationCopy = {
     nextDev: 'Ürün geliştirme aşamasında. Erken erişim ve pilot kullanım için bizimle iletişime geçin.',
     tryDemo: 'Demoyu deneyin',
     contact: 'İletişim',
+    phone: 'Telefon',
     available: 'KULLANIMA AÇIK',
     development: 'GELİŞTİRİLİYOR',
     pilot: 'PİLOT',
@@ -328,6 +330,7 @@ export const presentationCopy = {
     nextDev: 'This product is in development. Contact us for early access and pilot use.',
     tryDemo: 'Try the demo',
     contact: 'Contact',
+    phone: 'Phone',
     available: 'AVAILABLE',
     development: 'IN DEVELOPMENT',
     pilot: 'PILOT',
@@ -340,5 +343,7 @@ export const presentationCopy = {
     hint: 'Use the arrow keys',
   },
 } as const;
+export const presentationCopy = localized(basePresentationCopy) as unknown as Record<Locale, (typeof basePresentationCopy)[BaseLocale]>;
 
-export const presentationPdf = (id: string, locale: Locale) => `/sunumlar/${id}-${locale}.pdf`;
+/** PDFs are exported in Turkish and English; other languages get the English file. */
+export const presentationPdf = (id: string, locale: Locale) => `/sunumlar/${id}-${locale === 'tr' ? 'tr' : 'en'}.pdf`;
