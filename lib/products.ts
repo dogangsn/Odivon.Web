@@ -152,7 +152,7 @@ export const products = localized<Product[]>([
     features: { tr: ['Reçete ve bileşen yönetimi', 'Alerjen kontrol motoru', 'Çok dilli etiket sürümleri'], en: ['Recipe and ingredient management', 'Allergen control engine', 'Multilingual label versions'] },
   },
   {
-    id: 'odivon-product-safe', name: 'OdivonProductSafe', symbol: 'safety', status: 'development',
+    id: 'odivon-product-safe', name: 'OdivonProductSafe', symbol: 'safety', status: 'development', demoUrl: 'https://productsafe.odivon.com',
     category: { tr: 'Ürün güvenliği', en: 'Product safety' }, audience: { tr: 'Üreticiler, ithalatçılar ve çevrim içi satıcılar için', en: 'For manufacturers, importers and online sellers' },
     description: { tr: 'Ürün kimliği, ekonomik operatör, risk kanıtı ve olay kayıtlarını satış kanallarıyla ilişkilendirin.', en: 'Connect product identity, economic operators, risk evidence and incident records to sales channels.' },
     outcome: { tr: 'Her ürün için izlenebilir bir güvenlik dosyası kurun ve olaylarda doğru aksiyona daha hızlı geçin.', en: 'Create a traceable safety file for every product and respond faster when incidents occur.' },
@@ -166,14 +166,14 @@ export const products = localized<Product[]>([
     features: { tr: ['QR kimlikli varlık envanteri', 'Bakım ve ekip planlama', 'Müşteri raporu ve sertifika'], en: ['QR-tagged asset inventory', 'Maintenance and crew planning', 'Customer reports and certificates'] },
   },
   {
-    id: 'odivon-pay-fair', name: 'OdivonPayFair', symbol: 'fair', status: 'development',
+    id: 'odivon-pay-fair', name: 'OdivonPayFair', symbol: 'fair', status: 'development', demoUrl: 'https://payfair.odivon.com',
     category: { tr: 'Ücret şeffaflığı', en: 'Pay transparency' }, audience: { tr: 'İK, ücretlendirme ve yönetim ekipleri için', en: 'For HR, compensation and leadership teams' },
     description: { tr: 'Eşdeğer iş gruplarını, ücret farklarını ve düzeltme aksiyonlarını kontrollü bir analiz alanında görünür kılın.', en: 'Make equivalent-work groups, pay gaps and remediation actions visible in a controlled analytics workspace.' },
     outcome: { tr: 'Yönetimin açıklayabildiği ücret kararları ve ölçülebilir düzeltme planları oluşturun.', en: 'Create explainable compensation decisions and measurable remediation plans.' },
     features: { tr: ['Güvenli veri içe aktarma', 'Eşdeğer iş ve fark analizi', 'Aksiyon ve yönetim raporu'], en: ['Secure data import', 'Equivalent-work and gap analysis', 'Actions and management reporting'] },
   },
   {
-    id: 'odivon-cargo-docs', name: 'OdivonCargoDocs', symbol: 'cargo', status: 'development',
+    id: 'odivon-cargo-docs', name: 'OdivonCargoDocs', symbol: 'cargo', status: 'development', demoUrl: 'https://cargodocs.odivon.com',
     category: { tr: 'Dijital taşıma belgeleri', en: 'Digital freight documents' }, audience: { tr: 'Nakliyeciler, lojistik operatörleri ve yük sahipleri için', en: 'For carriers, logistics operators and cargo owners' },
     description: { tr: 'Taşıma emri, taraflar, yük bilgisi ve kanıt belgelerini sevkiyat bazında tek dosyada yönetin.', en: 'Manage transport orders, parties, cargo data and evidence documents in one shipment file.' },
     outcome: { tr: 'Çıkış öncesi belge eksiklerini görün, paylaşımı kontrol edin ve operasyon istisnalarını hızla kapatın.', en: 'See missing documents before departure, control sharing and resolve operational exceptions faster.' },
@@ -187,7 +187,7 @@ export const products = localized<Product[]>([
     features: { tr: ['Öğrenci, veli ve teslim yetkisi', 'Yoklama ve günlük akış', 'Duyuru, izin ve ücret takibi'], en: ['Student, parent and pickup permissions', 'Attendance and daily timeline', 'Announcements, permissions and fees'] },
   },
   {
-    id: 'odivon-cyber-ready', name: 'OdivonCyberReady', symbol: 'cyber', status: 'development',
+    id: 'odivon-cyber-ready', name: 'OdivonCyberReady', symbol: 'cyber', status: 'development', demoUrl: 'https://cyberready.odivon.com',
     category: { tr: 'Ürün siber güvenliği', en: 'Product cybersecurity' }, audience: { tr: 'Bağlantılı ürün üreticileri ve yazılım ekipleri için', en: 'For connected-product manufacturers and software teams' },
     description: { tr: 'SBOM, zafiyet, risk ve düzeltme kayıtlarını ürün sürümleriyle ilişkilendiren denetlenebilir bir güvenlik dosyası kurun.', en: 'Build an auditable security file linking SBOMs, vulnerabilities, risks and remediation to product versions.' },
     outcome: { tr: 'Açıkların etkisini daha hızlı değerlendirin, sorumluları netleştirin ve güvenlik kanıtını ürün yaşam döngüsünde koruyun.', en: 'Assess impact faster, clarify ownership and preserve security evidence throughout the product lifecycle.' },
