@@ -62,10 +62,10 @@ Odivon builds independent, ready-to-use cloud (SaaS) products for specific indus
 ## In development
 
 - [OdivonMachineCE](https://machinece.odivon.com): Manage the CE technical file as a living process, from risk assessment through declaration of conformity. (Machinery compliance; for machinery manufacturers, integrators and technical consultants)
-- [OdivonProductSafe](https://odivon.com/urunler/odivon-product-safe): Connect product identity, economic operators, risk evidence and incident records to sales channels. (Product safety; for manufacturers, importers and online sellers)
-- [OdivonPayFair](https://odivon.com/urunler/odivon-pay-fair): Make equivalent-work groups, pay gaps and remediation actions visible in a controlled analytics workspace. (Pay transparency; for HR, compensation and leadership teams)
-- [OdivonCargoDocs](https://odivon.com/urunler/odivon-cargo-docs): Manage transport orders, parties, cargo data and evidence documents in one shipment file. (Digital freight documents; for carriers, logistics operators and cargo owners)
-- [OdivonCyberReady](https://odivon.com/urunler/odivon-cyber-ready): Build an auditable security file linking SBOMs, vulnerabilities, risks and remediation to product versions. (Product cybersecurity; for connected-product manufacturers and software teams)
+- [OdivonProductSafe](https://productsafe.odivon.com): Connect product identity, economic operators, risk evidence and incident records to sales channels. (Product safety; for manufacturers, importers and online sellers)
+- [OdivonPayFair](https://payfair.odivon.com): Make equivalent-work groups, pay gaps and remediation actions visible in a controlled analytics workspace. (Pay transparency; for HR, compensation and leadership teams)
+- [OdivonCargoDocs](https://cargodocs.odivon.com): Manage transport orders, parties, cargo data and evidence documents in one shipment file. (Digital freight documents; for carriers, logistics operators and cargo owners)
+- [OdivonCyberReady](https://cyberready.odivon.com): Build an auditable security file linking SBOMs, vulnerabilities, risks and remediation to product versions. (Product cybersecurity; for connected-product manufacturers and software teams)
 
 ## Blog (Turkish guides)
 

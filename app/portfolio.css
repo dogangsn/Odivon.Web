@@ -20,3 +20,10 @@ html[data-theme=light] .portfolio-hero:before{opacity:.45}html[data-theme=light]
 .product-showcase[data-product=rent]{--product-accent:#81c8f4}
 .product-showcase[data-product=driving]{--product-accent:#f0b35f}
 .product-showcase[data-product=parking]{--product-accent:#67d2c2}
+
+/* Product cards with a real screenshot from the product's own website */
+.showcase-visual{height:170px}
+.showcase-visual.has-shot{display:block;padding:18px 18px 0;overflow:hidden}
+.showcase-visual.has-shot img{position:relative;z-index:1;display:block;width:100%;height:auto;border-radius:9px 9px 0 0;border:1px solid color-mix(in srgb,var(--product-accent) 35%,transparent);border-bottom:0;box-shadow:0 18px 40px #0006;transition:transform .45s ease}
+.product-showcase:hover .showcase-visual.has-shot img{transform:translateY(-6px)}
+@media(prefers-reduced-motion:reduce){.showcase-visual.has-shot img{transition:none}}

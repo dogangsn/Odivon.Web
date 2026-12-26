@@ -2,12 +2,12 @@
 
 import { useState } from 'react';
 import Link from '@/components/plain-link';
-import { ArrowRight, ArrowUpRight, Check, Clock3, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { productIcons as icons } from '@/lib/product-icons';
 import { usePreferences } from '@/components/site-shell';
 import { products, type Product } from '@/lib/products';
 import { ui } from '@/lib/ui-messages';
-import { Dialog, DialogTrigger, DialogContent, DialogTitle, DialogClose } from '@/components/ui/dialog';
+import { productMedia } from '@/lib/product-media';
 import { useScrollReveal } from '@/lib/use-scroll-reveal';
 import { usePartnerRef, withPartnerRef } from '@/lib/partner-ref';
 
@@ -20,17 +20,20 @@ function ProductCard({ product, index, partnerRef }: { product: Product; index: 
   const available = product.status === 'available';
   const statusText = available ? u.live : product.status === 'pilot' ? u.pilot : u.preview;
   const demoText = available ? u.demo : u.openDemo;
+  const media = productMedia[product.id];
   const demoUrl = product.demoUrl ? withPartnerRef(product.demoUrl, partnerRef) : undefined;
   return <article id={product.id} className="product-showcase" data-product={product.symbol} data-reveal>
     <div className="showcase-top">
       <span className="showcase-index">{String(index + 1).padStart(2, '0')} / ODIVON</span>
-      <span className={available ? 'showcase-status is-live' : 'showcase-status is-building'}><span />{statusText}</span>
+      {!available && <span className="showcase-status is-building"><span />{statusText}</span>}
     </div>
-    <div className="showcase-visual" aria-hidden="true">
-      <span className="visual-ring visual-ring-one" /><span className="visual-ring visual-ring-two" />
-      <Icon size={58} strokeWidth={1.15} />
-      <span className="visual-code">{product.symbol.toUpperCase()}</span>
-    </div>
+    {media
+      ? <Link className="showcase-visual has-shot" href={`/urunler/${product.id}`} tabIndex={-1} aria-hidden="true"><img src={media.card} alt="" width={800} height={500} loading="lazy" decoding="async" /></Link>
+      : <div className="showcase-visual" aria-hidden="true">
+        <span className="visual-ring visual-ring-one" /><span className="visual-ring visual-ring-two" />
+        <Icon size={58} strokeWidth={1.15} />
+        <span className="visual-code">{product.symbol.toUpperCase()}</span>
+      </div>}
     <div className="showcase-copy">
       <span className="showcase-category">{product.category[locale]}</span>
       <h2><Link href={`/urunler/${product.id}`}>{product.name}</Link></h2>
@@ -38,22 +41,7 @@ function ProductCard({ product, index, partnerRef }: { product: Product; index: 
       <p>{product.description[locale]}</p>
       <div className="showcase-features">{product.features[locale].slice(0, 2).map(feature => <span key={feature}>{feature}</span>)}</div>
       <div className="showcase-actions">
-        <Dialog>
-          <DialogTrigger className="showcase-detail">{u.details}<ArrowRight size={17} /></DialogTrigger>
-          <DialogContent className="product-dialog" showCloseButton={false}>
-            <DialogClose className="dialog-close" aria-label={u.close}><X size={20} /></DialogClose>
-            <div className="dialog-mark"><Icon size={32} strokeWidth={1.4} /></div>
-            <span className="showcase-category">{product.category[locale]} <span className="dialog-separator">/</span> {statusText}</span>
-            <DialogTitle className="product-dialog-title">{product.name}</DialogTitle>
-            <p className="dialog-audience">{product.audience[locale]}</p>
-            <p className="dialog-description">{product.description[locale]}</p>
-            <div className="dialog-outcome"><span>{u.whyItMatters}</span><p>{product.outcome[locale]}</p></div>
-            <div className="dialog-feature-title">{u.highlights}</div>
-            <ul className="dialog-features">{product.features[locale].map(feature => <li key={feature}><Check size={17} />{feature}</li>)}</ul>
-            <Link className="dialog-page-link" href={`/urunler/${product.id}`}>{u.openProductPage}<ArrowRight size={16} /></Link>
-            {demoUrl ? <a className="button dialog-cta" href={demoUrl} target="_blank" rel="noopener noreferrer">{demoText}<ArrowUpRight size={18} /></a> : <p className="dialog-pending"><Clock3 size={17} />{product.status === 'pilot' ? u.pilotNoDemo : u.devNoDemo}</p>}
-          </DialogContent>
-        </Dialog>
+        <Link className="showcase-detail" href={`/urunler/${product.id}`}>{u.details}<ArrowRight size={17} /></Link>
         {demoUrl && <a className="showcase-demo" href={demoUrl} target="_blank" rel="noopener noreferrer">{demoText}<ArrowUpRight size={17} /></a>}
       </div>
     </div>
