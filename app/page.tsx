@@ -4,6 +4,7 @@ import Link from '@/components/plain-link';
 import type { CSSProperties } from 'react';
 import { ArrowUpRight, ArrowDown, ArrowRight, Focus, Layers3, MoveUpRight, Mail, Phone, MapPin } from 'lucide-react';
 import { site } from '@/lib/site';
+import { SocialIcon } from '@/components/social-links';
 import { usePreferences } from '@/components/site-shell';
 import { messages } from '@/lib/messages';
 import { ui } from '@/lib/ui-messages';
@@ -74,6 +75,7 @@ export default function Home() {
           <address className="contact-details">
             <a href={site.phoneHref}><Phone size={18} aria-hidden="true" /><span><small>{t.contactPhoneLabel}</small>{site.phone}</span></a>
             <p><MapPin size={18} aria-hidden="true" /><span><small>{t.contactAddressLabel}</small>{site.address.full}</span></p>
+            <div className="contact-social"><small>{t.contactSocialLabel}</small><ul>{site.social.map((s) => <li key={s.id}><a href={s.url} target="_blank" rel="noopener noreferrer"><SocialIcon id={s.id} /><span>{s.name}<em>{s.handle}</em></span></a></li>)}</ul></div>
           </address>
         </div>
       </div>

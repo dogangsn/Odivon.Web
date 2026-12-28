@@ -9,6 +9,7 @@ import { isLoaded, loadLocale } from '@/lib/i18n';
 import { ui } from '@/lib/ui-messages';
 import { CookieConsent, openCookieSettings } from '@/components/cookie-consent';
 import { LiveSupport } from '@/components/live-support';
+import { SocialLinks } from '@/components/social-links';
 import { consentMessages, shellMessages } from '@/lib/consent-messages';
 import { metaFor } from '@/lib/page-meta';
 import { productKeywords } from '@/lib/product-seo';
@@ -41,7 +42,7 @@ export function SiteShell({children}:{children:ReactNode}) {
  <DropdownMenu><DropdownMenuTrigger className="language-trigger preference-trigger" aria-label={`${u.language}: ${localeInfo[locale].name}`}><Globe2 className="globe-icon" size={17}/><span key={locale} className="language-name">{localeInfo[locale].name}</span><ChevronDown className="menu-chevron" size={14}/></DropdownMenuTrigger><DropdownMenuContent className="preference-menu language-menu" align="end" sideOffset={12}><div className="menu-heading">{u.language}<span>{u.choose}</span></div><DropdownMenuRadioGroup value={locale} onValueChange={chooseLocale}>{locales.map(code=><DropdownMenuRadioItem key={code} value={code} className="preference-option" lang={code}><span className="locale-code">{code.toUpperCase()}</span><span>{localeInfo[code].name}<small>{locale==='tr'?languageNamesTr[code]:localeInfo[code].english}</small></span></DropdownMenuRadioItem>)}</DropdownMenuRadioGroup></DropdownMenuContent></DropdownMenu>
  </div></header>
  <div className="page-transition" key={`${pathname}-${locale}`}>{children}</div>
- <footer className="wrap"><div className="footer-top">{brand}<p>{t.footer}</p><a href="#main">{t.top}<ArrowUpRight size={17}/></a></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Odivon</span><a href={`mailto:${site.email}`}>{site.email}</a><a href={site.phoneHref}>{site.phone}</a><span>{site.address.full}</span><span>{u.productFooter}</span><nav className="footer-legal" aria-label={s.legalNav}><Link href="/blog">Blog</Link><Link href="/partnerlik">{u.partnerProgram}</Link><Link href="/gizlilik-politikasi">{s.privacy}</Link><Link href="/kullanim-sartlari">{s.terms}</Link><button type="button" onClick={openCookieSettings}>{consentMessages[locale].reopen}</button></nav></div></footer>
+ <footer className="wrap"><div className="footer-top">{brand}<p>{t.footer}</p><SocialLinks /><a href="#main">{t.top}<ArrowUpRight size={17}/></a></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Odivon</span><a href={`mailto:${site.email}`}>{site.email}</a><a href={site.phoneHref}>{site.phone}</a><span>{site.address.full}</span><span>{u.productFooter}</span><nav className="footer-legal" aria-label={s.legalNav}><Link href="/blog">Blog</Link><Link href="/partnerlik">{u.partnerProgram}</Link><Link href="/gizlilik-politikasi">{s.privacy}</Link><Link href="/kullanim-sartlari">{s.terms}</Link><button type="button" onClick={openCookieSettings}>{consentMessages[locale].reopen}</button></nav></div></footer>
  <CookieConsent locale={locale}/>
  <LiveSupport locale={locale}/>
  </Preferences.Provider>;

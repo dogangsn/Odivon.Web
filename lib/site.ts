@@ -24,8 +24,18 @@ export const site = {
   gaMeasurementId: 'G-HE21XSKFCT',
   // Sectors the products serve; used in structured data and llms.txt.
   sectors: ['Kuaför ve güzellik salonu yazılımı', 'SPA yönetim yazılımı', 'Spor salonu yazılımı', 'Veteriner klinik yazılımı', 'Rent a car yazılımı', 'Sürücü kursu yazılımı', 'Otopark yönetim yazılımı', 'Ön muhasebe ve fatura yazılımı', 'ERP', 'Çiftlik ve hayvancılık yönetimi', 'Randevu yönetimi', 'Eğitim ve sınav hazırlık platformu', 'F-Gaz uyumluluk yazılımı', 'Gıda etiket yönetimi', 'Yangın güvenliği bakım takibi'],
-  // Official profiles (LinkedIn, Instagram, X, YouTube...). TODO: add real URLs.
-  sameAs: [] as string[],
+  // Official social media profiles, shown in the footer and contact section.
+  social: [
+    { id: 'instagram', name: 'Instagram', handle: '@odivonsoftware', url: 'https://www.instagram.com/odivonsoftware/' },
+    { id: 'facebook', name: 'Facebook', handle: 'Odivon', url: 'https://www.facebook.com/profile.php?id=61597091486117' },
+    { id: 'youtube', name: 'YouTube', handle: '@odivonsoft', url: 'https://www.youtube.com/@odivonsoft' },
+  ],
+  // Official profiles for structured data (Organization.sameAs).
+  sameAs: [
+    'https://www.instagram.com/odivonsoftware/',
+    'https://www.facebook.com/profile.php?id=61597091486117',
+    'https://www.youtube.com/@odivonsoft',
+  ] as string[],
   // <lastmod> in sitemap.xml. Update it when page content changes.
   contentUpdated: '2026-12-17',
   // Date shown on the legal pages. Update it whenever the texts change.
