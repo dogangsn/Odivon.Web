@@ -9,6 +9,264 @@ export type BlogFaq = { q: string; a: string };
 export type BlogBody = { intro: string; sections: BlogSection[]; faq: BlogFaq[] };
 
 export const blogContent: Record<string, BlogBody> = {
+  'surucu-kursu-ders-planlama': {
+    intro: 'Bir sürücü kursunun günü direksiyon dersleriyle döner. Her ders üç şeyi aynı saatte bir araya getirmek zorundadır: kursiyer, o sınıf için yetkili eğitmen ve uygun bir eğitim aracı. Biri eksik kaldığında ders yanar, kursiyer bekler, araç boşa park halinde durur. Bu rehberde direksiyon derslerini çakışmasız planlamanın yollarını ve bir sürücü kursu programında aranacak özellikleri topladık.',
+    sections: [
+      {
+        id: 'neden-zor',
+        title: 'Ders planlaması neden bu kadar zor?',
+        blocks: [
+          'Küçük bir kursta plan, duvardaki çizelge ya da ortak bir tabloyla yürüyebilir. Kursiyer ve araç sayısı arttıkça aynı sorunlar tekrar eder:',
+          ['Aynı eğitmene ya da aynı araca aynı saatte iki ders yazılması', 'Kursiyerin eksik belgesi fark edilmeden ders planlanması', 'Muayenesi ya da sigortası dolmuş aracın derse çıkarılması', 'Eğitmenin yetkili olmadığı sınıf için ders verilmesi', 'Hangi kursiyerin kaç saat ders aldığının elle sayılması'],
+          'Bunların hepsi aslında bir eşleştirme problemidir. Doğru kurgulanmış bir program, çakışmayı plan aşamasında engeller.',
+        ],
+      },
+      {
+        id: 'uc-kaynak',
+        title: 'Kursiyer, eğitmen ve araç: üç kaynağı birlikte düşünün',
+        blocks: [
+          '**Kursiyer.** Kayıt bilgileri, ehliyet sınıfı, teslim edilen belgeler ve tamamlanan ders saatleri tek kartta olmalı. Belgesi eksik kursiyer için program sizi uyarmalı.',
+          '**Eğitmen.** Her eğitmenin sertifikası ve hangi sınıflar için ders verebileceği kayıtlı olmalı. B sınıfı kursiyere yalnızca B yetkisi olan eğitmen atanabilmeli.',
+          '**Araç.** Eğitim filosundaki her aracın sınıfı, muayene ve sigorta bitiş tarihleri izlenmeli. Tarihi geçmiş araç plana hiç girmemeli.',
+          'Bu üç kaynak aynı zaman çizelgesinde görüldüğünde, ders eklemek bir boş hücre bulmaktan ibaret olur.',
+        ],
+      },
+      {
+        id: 'program-ozellikleri',
+        title: 'Sürücü kursu programında aranacak özellikler',
+        blocks: [
+          ['Kursiyer, eğitmen ve araç için çakışma kontrollü ders takvimi', 'Belge durumunu gösteren kursiyer kartı', 'Eğitmen sertifikası ve sınıf yetkinliği kaydı', 'Araç muayene ve sigorta tarihleri için hatırlatma', 'Günün ve haftanın yaklaşan derslerini gösteren pano', 'Ofisten ve sahadan, telefondan erişilebilen bulut altyapı'],
+          'Deneme yaparken gerçek bir haftanızı programa girin. Bir dersi taşımak, eğitmeni değiştirmek ya da arızalanan aracı plandan çıkarmak kaç adım sürüyor, bunu görün.',
+        ],
+      },
+      {
+        id: 'odivon',
+        title: 'OdivonDrivingSchool ile tek operasyon merkezi',
+        blocks: [
+          '[OdivonDrivingSchool](/urunler/odivon-driving-school) kursiyer kayıtlarını, eğitmen sertifikalarını, eğitim filosunu ve direksiyon derslerini tek panelde toplar. Ders planı kursiyer, eğitmen ve araç için çakışma kontrolüyle oluşturulur; belge durumu ve araç uygunluğu plana bağlıdır. Canlı demoyu ürün sayfasından açıp kendi haftanızı deneyebilirsiniz.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'Sürücü kursu programı küçük kurslar için gerekli mi?', a: 'Birkaç araç ve eğitmenle bile çakışan dersler ve kaçan muayene tarihleri sorun yaratır. Program, plan büyümeden düzeni kurmanızı sağlar.' },
+      { q: 'Eğitmenler kendi ders planlarını görebilir mi?', a: 'Bulut tabanlı bir programda eğitmenler kendi derslerini telefondan izleyebilir; değişiklikler herkes için anında güncellenir.' },
+      { q: 'Araç muayene ve sigorta tarihleri nasıl takip edilir?', a: 'Her aracın bitiş tarihleri programa girilir; yaklaşan tarihler panoda listelenir ve tarihi geçmiş araç ders planına eklenmez.' },
+    ],
+  },
+
+  'f-gaz-sizinti-kontrolu-periyodu': {
+    intro: 'Soğuk oda, market soğutması, VRF klima ya da ısı pompası; florlu sera gazı (F-gaz) içeren ekipmanların sızıntı kontrolleri belirli aralıklarla yapılmak ve kayıt altına alınmak zorundadır. Kontrolü yapan servis için asıl zorluk, onlarca müşterideki yüzlerce ekipmanın hangisinin ne zaman kontrole gireceğini kaçırmamaktır. Bu rehberde periyodun nasıl belirlendiğini ve kayıtların nasıl düzenli tutulacağını anlattık.',
+    sections: [
+      {
+        id: 'co2-esdegeri',
+        title: 'Periyot kilogramla değil, ton CO2 eşdeğeriyle belirlenir',
+        blocks: [
+          'Sızıntı kontrolü sıklığı, ekipmandaki gazın kilogramına değil, ton CO2 eşdeğerine göre belirlenir. Hesap basittir:',
+          '**Ton CO2 eşdeğeri = gaz miktarı (kg) × gazın küresel ısınma potansiyeli (GWP) / 1000**',
+          'Örneğin GWP değeri yaklaşık 2088 olan R410A gazından 3 kg içeren bir sistem yaklaşık 6,3 ton CO2 eşdeğeri eder. GWP değeri yüksek gazlarda küçük dolum miktarları bile eşiği aşabilir. Bu yüzden her ekipman için gaz tipi ve şarj miktarı doğru kayıt altına alınmalıdır.',
+        ],
+      },
+      {
+        id: 'periyotlar',
+        title: 'Sızıntı kontrolü periyotları',
+        blocks: [
+          'Türkiye’de Florlu Sera Gazlarına İlişkin Yönetmelik kapsamında Çevre, Şehircilik ve İklim Değişikliği Bakanlığı’nın paylaştığı bilgilere göre genel periyotlar şöyledir:',
+          ['**5 – 50 ton CO2 eşdeğeri:** 12 ayda bir; sızıntı tespit sistemi varsa 24 ayda bir', '**50 – 500 ton CO2 eşdeğeri:** 6 ayda bir; sızıntı tespit sistemi varsa 12 ayda bir', '**500 ton CO2 eşdeğeri ve üzeri:** 6 ayda bir; ayrıca sızıntı tespit sistemi kurulması zorunludur'],
+          'Hermetik olarak kapalı küçük sistemler için muafiyetler bulunur. Mevzuat güncellenebildiği için, ekipmanınıza özgü yükümlülüğü güncel yönetmelikten ve Bakanlık duyurularından teyit etmenizi öneririz.',
+        ],
+      },
+      {
+        id: 'kim-yapar',
+        title: 'Kontrolü kim yapar, nereye kaydedilir?',
+        blocks: [
+          'Kurulum, bakım, onarım ve sızıntı kontrolü; yetkilendirilmiş teknik servisler ve F-gaz belgesine sahip teknik personel tarafından yapılmalıdır. Ekipman kaydı ve sızıntı kontrolü gibi faaliyetler Bakanlığın elektronik sistemi (EKOMVET) üzerinden takip edilir.',
+          'Servis tarafında ise her kontrolün tarihi, bulunan sızıntı, eklenen ya da geri kazanılan gaz miktarı, teknisyen bilgisi ve sahadan fotoğraf gibi kanıtlar düzenli saklanmalıdır. Denetimde ya da müşteri talebinde bu geçmişi dakikalar içinde sunabilmek, servisin güvenilirliğini gösterir.',
+        ],
+      },
+      {
+        id: 'servis-duzeni',
+        title: 'Servis firmaları için düzenli bir takip akışı',
+        blocks: [
+          ['Her ekipmanı müşteri, konum, gaz tipi ve şarj miktarıyla kaydedin', 'Ton CO2 eşdeğerini ve buna bağlı kontrol periyodunu otomatik hesaplatın', 'Yaklaşan kontrolleri haftalık listede görün ve ekiplere atayın', 'Sahada gaz hareketini, ölçümü ve fotoğrafı aynı kayda ekleyin', 'Müşteriye ve denetçiye sunulabilir servis geçmişini tek tıkla alın'],
+          '[OdivonF-Gas](/urunler/odivon-fgas) ekipman ve gaz envanterini, sızıntı kontrol planını ve denetime hazır servis kayıtlarını tek akışta yönetir. Canlı demoyu ürün sayfasından inceleyebilirsiniz.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'Ton CO2 eşdeğeri nasıl hesaplanır?', a: 'Ekipmandaki gaz miktarı (kg), gazın küresel ısınma potansiyeli (GWP) ile çarpılır ve 1000’e bölünür. Sonuç, kontrol periyodunu belirleyen değerdir.' },
+      { q: 'Sızıntı tespit sistemi periyodu nasıl etkiler?', a: 'Sızıntı tespit sistemi bulunan ekipmanlarda kontrol aralığı genellikle iki katına çıkar; örneğin 12 aylık periyot 24 aya uzar.' },
+      { q: 'Ev tipi klimalar kontrole tabi mi?', a: 'Gaz miktarı ve türüne göre ton CO2 eşdeğeri 5 tonun altında kalan ya da hermetik muafiyet kapsamındaki küçük cihazlar periyodik kontrol yükümlülüğü dışında kalabilir. Cihazınızın durumunu hesaplayarak kontrol edin.' },
+    ],
+  },
+
+  'gida-etiketi-alerjen-beyani': {
+    intro: 'Gıda etiketindeki bir alerjen hatası, ürünün toplatılmasına ve daha önemlisi bir tüketicinin sağlığının riske girmesine yol açabilir. Hataların çoğu bilgisizlikten değil, süreçten kaynaklanır: reçete değişir, tedarikçi değişir ama etiket eski kalır. Bu rehberde alerjen beyanının temel kurallarını ve etiket sürecini güvenli hale getirmenin yollarını topladık.',
+    sections: [
+      {
+        id: 'mevzuat',
+        title: 'Alerjen beyanı hangi kurala dayanır?',
+        blocks: [
+          'Türkiye’de gıda etiketleri, Türk Gıda Kodeksi Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği’ne göre hazırlanır. Yönetmelik, alerjiye veya intoleransa neden olan ve ekinde listelenen bileşenlerin etikette belirtilmesini zorunlu tutar. Bu liste Avrupa Birliği’ndeki düzenlemeyle uyumlu 14 grubu kapsar:',
+          ['Gluten içeren tahıllar', 'Kabuklular', 'Yumurta', 'Balık', 'Yer fıstığı', 'Soya', 'Süt (laktoz dahil)', 'Sert kabuklu meyveler (badem, fındık, ceviz vb.)', 'Kereviz', 'Hardal', 'Susam', 'Belirli miktarın üzerindeki kükürt dioksit ve sülfitler', 'Acı bakla (lupin)', 'Yumuşakçalar'],
+          'Mevzuat değişebileceği için güncel metni ve rehberleri Tarım ve Orman Bakanlığı kaynaklarından takip edin.',
+        ],
+      },
+      {
+        id: 'vurgulama',
+        title: 'Alerjen bileşen listesinde nasıl gösterilir?',
+        blocks: [
+          'Alerjen, bileşen listesinin içinde ve diğer bileşenlerden açıkça ayırt edilecek şekilde vurgulanır. Bunun için yazı tipi, yazı stili (örneğin kalın) veya arka plan rengi kullanılır. Bileşen listesi olmayan ürünlerde ise “içerir” ifadesiyle belirtilir.',
+          '**Örnek:** Bileşenler: buğday unu, şeker, bitkisel yağ, **yumurta**, **süt** tozu, **fındık**, kabartıcı.',
+          '“Eser miktarda içerebilir” gibi çapraz bulaşma uyarıları zorunlu beyanın yerini tutmaz. Gerçek bir risk değerlendirmesine dayanmalı, her ürüne alışkanlıkla eklenmemelidir.',
+        ],
+      },
+      {
+        id: 'hatalar',
+        title: 'Etikette sık yapılan alerjen hataları',
+        blocks: [
+          ['Reçete güncellenip etiketin eski sürümle basılması', 'Tedarikçi değişikliğiyle gelen yeni alerjenin fark edilmemesi (örneğin farklı bir aromanın süt içermesi)', 'Alt bileşenlerdeki alerjenin (karışım içindeki un gibi) listeye yansıtılmaması', 'Çok dilli etiketlerde bir dilde vurgunun unutulması', 'Onay sürecinin e-posta zincirinde kaybolması ve kimin neyi onayladığının bilinmemesi'],
+        ],
+      },
+      {
+        id: 'surec',
+        title: 'Etiket sürecini güvenli hale getirmek',
+        blocks: [
+          'Alerjen hatalarını azaltmanın en etkili yolu, etiketi reçeteden otomatik türetmektir. Her bileşen alerjen bilgisiyle bir kez tanımlanır; reçete değiştiğinde etiketteki alerjen beyanı ve besin değeri tablosu da güncellenir. Baskıdan önce kontrol ve onay adımı kayda geçer.',
+          '[OdivonFoodLabel](/urunler/odivon-food-label) reçete ve bileşen yönetimi, alerjen kontrol motoru ve çok dilli etiket sürümleriyle bu süreci tek ürün kaydında toplar. Canlı demoyu ürün sayfasından açabilirsiniz.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'Etikette kaç alerjen belirtilmek zorunda?', a: 'Yönetmeliğin ekinde listelenen 14 alerjen grubundan ürünün içinde bulunanların tamamı bileşen listesinde vurgulanarak belirtilmelidir.' },
+      { q: 'Alerjen sadece kalın yazılarak mı vurgulanır?', a: 'Hayır. Kalın yazı en yaygın yöntemdir; ancak farklı yazı tipi, stil veya arka plan rengiyle de diğer bileşenlerden ayırt edilebilir.' },
+      { q: '“İçerebilir” uyarısı yazmak yeterli mi?', a: 'Hayır. Üründe bilerek kullanılan alerjen bileşen listesinde vurgulanmalıdır. “İçerebilir” uyarısı yalnızca çapraz bulaşma riski için kullanılan gönüllü bir bilgidir.' },
+    ],
+  },
+
+  'otopark-yonetim-programi': {
+    intro: 'Bir otoparkın geliri, giriş ve çıkış kapısında başlar ve vardiya sonundaki kasa kapanışında biter. Arada kaybolan her bilet, yanlış hesaplanan her ücret ve kayda geçmeyen her tahsilat doğrudan kayıptır. Bu rehberde otopark işletmelerinin doluluk, ücretlendirme ve kasa süreçlerini düzenli tutmak için nelere dikkat etmesi gerektiğini anlattık.',
+    sections: [
+      {
+        id: 'sorunlar',
+        title: 'Otoparklarda en sık yaşanan sorunlar',
+        blocks: [
+          ['Kâğıt biletin kaybolması ve giriş saatinin tartışmalı hale gelmesi', 'Araç tipine ve süreye göre ücretin elle, hataya açık hesaplanması', 'İçerideki araç sayısının ve boş kapasitenin anlık bilinmemesi', 'Vardiya sonunda kasa ile kayıtların tutmaması', 'Birden fazla tesisin durumunun merkezden izlenememesi'],
+        ],
+      },
+      {
+        id: 'giris-cikis',
+        title: 'Plaka veya QR biletle giriş ve çıkış',
+        blocks: [
+          'Park oturumu aracın plakasıyla ya da QR kodlu biletle başlatıldığında giriş saati tartışma konusu olmaz. Çıkışta aynı plaka veya bilet okutulur, süre ve ücret otomatik hesaplanır. Bilet kaybolsa bile plaka üzerinden oturum bulunabilir.',
+          'Kapı veya kamera gibi saha cihazlarının internet kesintisinde de çalışmaya devam etmesi önemlidir. Çevrimdışı olaylar kuyruğa alınıp bağlantı geldiğinde merkeze aktarılmalıdır.',
+        ],
+      },
+      {
+        id: 'tarife',
+        title: 'Esnek tarife ve doğru ücret hesabı',
+        blocks: [
+          'Otomobil, motosiklet ve ticari araç için farklı ücretler; ilk saat, ek saat ve günlük üst sınır gibi kurallar tarifeye bir kez tanımlanmalıdır. Kasiyerin hesap yapmasına gerek kalmamalı, program süreyi ve araç kategorisini görüp ücreti kendisi çıkarmalıdır.',
+        ],
+      },
+      {
+        id: 'kasa',
+        title: 'Vardiya kasası ve çoklu tesis görünümü',
+        blocks: [
+          'Her kasiyerin vardiyası açılış bakiyesiyle başlamalı; nakit ve POS tahsilatları ayrı ayrı izlenmeli, vardiya kapanışında beklenen ve sayılan tutar karşılaştırılmalıdır. Birden fazla tesis işleten firmalar ise doluluğu ve ciroyu tek panelden görmelidir.',
+          '[OdivonPark](/urunler/odivon-park) canlı doluluk, plaka veya QR biletle park oturumu, araç kategorisine göre tarife, kasa vardiyası ve çevrimdışı olay kuyruğunu tek kontrol noktasında toplar. Canlı demoyu ürün sayfasından deneyebilirsiniz.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'Otopark programı için kamera şart mı?', a: 'Hayır. Park oturumu QR kodlu biletle de başlatılabilir. Plaka tanıma kamerası varsa giriş ve çıkış daha da hızlanır.' },
+      { q: 'İnternet kesilirse giriş ve çıkış durur mu?', a: 'Çevrimdışı olay kuyruğu olan sistemlerde saha cihazları çalışmaya devam eder; kayıtlar bağlantı geri geldiğinde merkeze aktarılır.' },
+      { q: 'Birden fazla otoparkı tek yerden yönetebilir miyim?', a: 'Evet. Tesis, alan ve şerit tanımlarıyla her otoparkın doluluğu, girişleri ve kasası tek panelden izlenebilir.' },
+    ],
+  },
+
+  'kres-yonetim-programi': {
+    intro: 'Kreş ve anaokullarında günün büyük kısmı çocuklara ayrılmalı; ama yoklama defteri, veli mesajları, izin formları ve aidat listeleri öğretmenlerin ve yöneticilerin zamanını sessizce tüketir. Veliler ise çocuklarının gününü merak eder ve bunu hızlıca öğrenmek ister. Bu rehberde bir kreş yönetim programında nelere bakmanız gerektiğini topladık.',
+    sections: [
+      {
+        id: 'gunluk-yuk',
+        title: 'Kreşlerde idari yük nereden gelir?',
+        blocks: [
+          ['Sabah ve akşam yoklamasının kâğıda yazılıp sonra ayrıca bildirilmesi', 'Çocuğu kimin teslim alabileceği bilgisinin dağınık durması', 'Yemek, uyku ve etkinlik bilgisinin velilere tek tek mesajla iletilmesi', 'Duyuruların WhatsApp gruplarında kaybolması', 'Aidat ve ek ücretlerin kimde açık kaldığının takip edilememesi'],
+        ],
+      },
+      {
+        id: 'teslim',
+        title: 'Yoklama ve güvenli teslim',
+        blocks: [
+          'Yoklamanın sınıf bazında tabletten ya da telefondan alınması, hem öğretmene zaman kazandırır hem de yönetimin o gün kaç çocuğun okulda olduğunu anlık görmesini sağlar.',
+          '**Teslim yetkisi** kreşler için kritik bir güvenlik konusudur. Çocuğu kimlerin alabileceği velinin onayıyla kaydedilmeli; listede olmayan biri geldiğinde öğretmen bunu anında görebilmelidir.',
+        ],
+      },
+      {
+        id: 'veli-iletisimi',
+        title: 'Veli iletişimi: daha az mesaj, daha çok güven',
+        blocks: [
+          'Velilerin en çok sorduğu sorular aynıdır: Yemeğini yedi mi, uyudu mu, bugün ne yaptılar? Günlük akış kaydı bu soruları mesajlaşmadan cevaplar. Duyurular, etkinlik izinleri ve gezi onayları da aynı yerden gönderilip toplandığında kimin onay verdiği net olur.',
+          'Çocuklara ait veriler hassastır. Program seçerken verilerin nerede saklandığını, kimin hangi bilgiye erişebildiğini ve KVKK kapsamındaki aydınlatma süreçlerini mutlaka sorun.',
+        ],
+      },
+      {
+        id: 'secim',
+        title: 'Kreş programı seçerken kontrol listesi',
+        blocks: [
+          ['Öğrenci, veli ve teslim yetkisi kaydı', 'Sınıf bazında yoklama ve günlük akış', 'Duyuru, izin ve onay toplama', 'Aidat ve ek ücret takibi', 'Öğretmenler için kolay mobil kullanım', 'Rol bazlı erişim ve veri güvenliği'],
+          '[OdivonKids](/urunler/odivon-kids) yoklama, günlük akış, veli iletişimi, izin ve ücret kayıtlarını güvenli tek merkezde toplar. Canlı demoyu ürün sayfasından açabilirsiniz.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'Kreş programı velilerle WhatsApp gruplarının yerini tutar mı?', a: 'Duyuru, izin ve günlük akış gibi resmi bilgileri tek yerde toplayarak grup mesajlarında kaybolmalarını önler. Velilerle iletişim daha düzenli ve kayıtlı hale gelir.' },
+      { q: 'Teslim yetkisi nasıl takip edilir?', a: 'Velinin onayladığı teslim alabilecek kişiler çocuğun kaydına eklenir; öğretmen teslim sırasında listeyi görerek kontrol eder.' },
+      { q: 'Aidat takibi programdan yapılabilir mi?', a: 'Evet. Aylık aidatlar ve ek ücretler veli bazında izlenir; ödenmemiş tutarlar listelenir.' },
+    ],
+  },
+
+  'diyetisyen-danisan-takibi': {
+    intro: 'Bir diyetisyenin başarısı, tek bir iyi plandan çok, danışanı haftalar boyunca düzenli takip edebilmesine bağlıdır. Ölçümler Excel’de, planlar Word’de, kontrol randevuları telefonda, danışan mesajları WhatsApp’ta olduğunda bu süreklilik kopar. Bu rehberde danışan takibini düzenli kurmanın yollarını ve bir diyetisyen programında aranacak özellikleri anlattık.',
+    sections: [
+      {
+        id: 'danisan-dosyasi',
+        title: 'İyi bir danışan dosyasında neler olmalı?',
+        blocks: [
+          ['Kimlik ve iletişim bilgileri', 'Sağlık geçmişi, alerji ve intoleranslar, kullanılan ilaçlar', 'Beslenme alışkanlıkları ve hedefler', 'Danışanın onamı ve KVKK aydınlatma kaydı', 'Görüşme notları ve geçmiş planlar'],
+          'Sağlık verileri özel nitelikli kişisel veridir. Bu bilgilerin güvenli bir ortamda, yalnızca yetkili kişilerin erişebileceği şekilde saklanması gerekir.',
+        ],
+      },
+      {
+        id: 'olcum',
+        title: 'Ölçüm ve ilerleme takibi',
+        blocks: [
+          'Kilo, bel ve kalça çevresi, vücut kompozisyonu gibi ölçümler her kontrolde aynı formatta kaydedildiğinde ilerleme grafiğe dönüşür. Grafik hem diyetisyenin planı ayarlamasına yardım eder hem de danışanın motivasyonunu artırır. Danışan yalnızca teraziye değil, çevre ölçülerindeki değişime de bakabilir.',
+        ],
+      },
+      {
+        id: 'plan',
+        title: 'Beslenme planını hızlı ve kişisel hazırlamak',
+        blocks: [
+          'Her danışan için sıfırdan plan yazmak saatler alır. Şablon öğünler ve sık kullanılan menülerle başlayıp danışanın alerjilerine, tercihlerine ve hedefine göre düzenlemek, kişiselliği kaybetmeden zaman kazandırır. Plan danışana düzenli bir çıktı ya da bağlantı olarak iletilmelidir.',
+        ],
+      },
+      {
+        id: 'kontrol',
+        title: 'Kontrol randevusu ve paket düzeni',
+        blocks: [
+          'Kontrol görüşmesi kaçtığında takip kopar. Paket satan diyetisyenler için kalan seans sayısının ve sıradaki kontrol tarihinin hem sizin hem danışanın önünde olması süreklilik sağlar.',
+          '[OdivonDiet](/urunler/odivon-diet) danışan dosyası ve onam, ölçüm ve ilerleme grafikleri, beslenme planı, randevu ve paket süreçlerini tek çalışma alanında birleştirir. Canlı demoyu ürün sayfasından deneyebilirsiniz.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'Diyetisyen programı tek başına çalışan diyetisyenler için de uygun mu?', a: 'Evet. Danışan sayısı arttıkça ölçüm, plan ve randevu takibini tek yerde tutmak, klinik olsun ya da olmasın zaman kazandırır.' },
+      { q: 'Danışan verileri nasıl korunmalı?', a: 'Sağlık verileri özel nitelikli kişisel veridir. Danışandan açık onam alınmalı, veriler erişim yetkisi sınırlandırılmış güvenli bir sistemde saklanmalıdır.' },
+      { q: 'Online danışanlar da takip edilebilir mi?', a: 'Bulut tabanlı bir programda ölçümler, planlar ve görüşme notları online danışanlar için de aynı dosyada tutulabilir.' },
+    ],
+  },
+
   'kuafor-programi-nasil-secilir': {
     intro: 'Defter, telefon ajandası ve WhatsApp mesajlarıyla yürüyen bir salon bir noktada tıkanır: randevular çakışır, hangi müşterinin hangi boyayı aldığı unutulur, ay sonunda prim hesabı tartışmaya döner. Kuaför programı bu dağınıklığı tek ekranda toplar. Ama her program salonunuza uymaz. Bu rehberde bir kuaför yazılımı seçerken bakmanız gereken dokuz özelliği ve deneme sürecinde sormanız gereken soruları topladık.',
     sections: [
