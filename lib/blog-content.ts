@@ -9,6 +9,262 @@ export type BlogFaq = { q: string; a: string };
 export type BlogBody = { intro: string; sections: BlogSection[]; faq: BlogFaq[] };
 
 export const blogContent: Record<string, BlogBody> = {
+  'sinava-hazirlik-eksik-konu-analizi': {
+    intro: 'LGS, YKS ya da KPSS; hangi sınava hazırlanırsanız hazırlanın, en sık yapılan hata çözülen test sayısını başarı ölçüsü sanmaktır. Yüzlerce soru çözüp aynı konuda tekrar tekrar yanlış yapmak, zamanı tüketir ama neti yükseltmez. Fark yaratan şey, yanlışların arkasındaki eksik konuyu bulmak ve onu kapatmaktır. Bu rehberde eksik konu analizini adım adım anlattık.',
+    sections: [
+      {
+        id: 'neden-analiz',
+        title: 'Neden “çok test” yetmez?',
+        blocks: [
+          'Bir yanlış cevabın birkaç farklı sebebi olabilir ve her birinin çözümü farklıdır:',
+          ['**Konu eksiği:** Konu hiç öğrenilmemiş ya da unutulmuş', '**Kavram yanılgısı:** Konu biliniyor ama bir kural yanlış hatırlanıyor', '**Dikkat hatası:** Soru kökü yanlış okunmuş, işlem hatası yapılmış', '**Süre baskısı:** Soru çözülebilir ama zaman yetmemiş'],
+          'Konu eksiğini test çözerek kapatamazsınız; önce konuya dönmeniz gerekir. Dikkat hatası ise daha çok deneme ve süre yönetimiyle azalır. Analiz, hangi sorunun hangi gruba girdiğini gösterir.',
+        ],
+      },
+      {
+        id: 'adimlar',
+        title: 'Eksik konu analizi 4 adımda nasıl yapılır?',
+        blocks: [
+          '**1. Yanlış ve boşları konu bazında kaydedin.** Her denemeden sonra yalnızca net sayısını değil, yanlışların hangi konudan geldiğini not edin.',
+          '**2. Tekrar eden konuları bulun.** Üç farklı denemede aynı konudan yanlış geliyorsa, o konu sizin önceliğinizdir.',
+          '**3. Çözümü okuyun, sonra benzer soru çözün.** Yanlış yapılan sorunun adım adım çözümünü anlamadan geçmeyin. Ardından aynı konudan birkaç soruyla öğrendiğinizi pekiştirin.',
+          '**4. Gelişimi takip edin.** Haftalık olarak konu bazında başarı oranınıza bakın. Kapanan konular listeden çıkar, yeni öncelikler belirginleşir.',
+        ],
+      },
+      {
+        id: 'plan',
+        title: 'Haftalık çalışma planına nasıl yansıtılır?',
+        blocks: [
+          'Analiz sonucu, çalışma programınızın iskeletini oluşturmalı. Basit bir denge şöyle kurulabilir:',
+          ['Haftanın büyük bölümünü öncelikli eksik konulara ayırın', 'Güçlü olduğunuz konuları kısa tekrar testleriyle sıcak tutun', 'Haftada en az bir kez süre tutarak deneme çözün', 'Deneme sonrası analize mutlaka zaman ayırın'],
+          'Veliler ve öğretmenler için de aynı veri yol gösterir: Öğrencinin “çok çalışıyorum ama netim artmıyor” dediği durumların çoğunda cevap, konu bazlı tabloda görünür.',
+        ],
+      },
+      {
+        id: 'dijital',
+        title: 'Online test platformu bu süreci nasıl kolaylaştırır?',
+        blocks: [
+          'Kâğıt üzerinde konu bazlı analiz tutmak zahmetlidir ve çoğu öğrenci birkaç hafta sonra bırakır. Online bir test platformu her cevabı otomatik olarak konuya bağlar, başarı ve eksik konu raporunu kendiliğinden çıkarır.',
+          '[OdivonSchool](/urunler/odivon-school) ilkokul, LGS, YKS ve KPSS için sınava ve seviyeye göre testler, adım adım çözüm açıklamaları ve başarı ile eksik konu analizi sunar. Ürün sayfasından platformu inceleyebilirsiniz.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'Günde kaç test çözmeliyim?', a: 'Sabit bir sayı yerine, çözdüğünüz her testin analizine zaman ayırabileceğiniz kadar çözün. Analiz edilmeyen test, netinizi beklenen kadar artırmaz.' },
+      { q: 'Eksik konuyu nasıl anlarım?', a: 'Birden fazla denemede aynı konudan yanlış ya da boş geliyorsa ve çözümü okuduğunuzda konuyu tam hatırlamıyorsanız, o konu eksiktir. Konu bazlı raporlar bunu otomatik gösterir.' },
+      { q: 'Deneme sınavından sonra ne yapmalıyım?', a: 'Net hesabından sonra her yanlış ve boşu konu ve sebep (konu eksiği, dikkat, süre) bazında sınıflandırın, sonra haftalık planınızı bu listeye göre güncelleyin.' },
+    ],
+  },
+
+  'spa-masaj-salonu-yonetimi': {
+    intro: 'Bir SPA ya da masaj salonunda müşteri deneyimi, resepsiyondaki ilk karşılamadan seans sonrası ödemeye kadar kesintisiz olmalıdır. Arka planda ise terapistlerin planı, odaların doluluğu, satılan paketlerin kalan seansları ve günlük kasa birbirine bağlı yürür. Bu rehberde SPA operasyonunu düzenli tutmanın yollarını ve bir SPA programında aranacak özellikleri topladık.',
+    sections: [
+      {
+        id: 'zorluklar',
+        title: 'SPA işletmelerinde en sık yaşanan karışıklıklar',
+        blocks: [
+          ['Aynı odaya ya da terapiste çakışan randevu verilmesi', 'Paket satan müşterinin kalan seans sayısının bilinmemesi', 'Telefon, Instagram ve WhatsApp’tan gelen randevuların ayrı yerlerde kalması', 'Gün sonunda kasa ile yapılan hizmetlerin tutmaması', 'Hangi hizmetin ve hangi terapistin daha çok gelir getirdiğinin görülememesi'],
+        ],
+      },
+      {
+        id: 'randevu',
+        title: 'Terapist ve oda bazlı randevu planı',
+        blocks: [
+          'SPA randevusu yalnızca bir saat değildir; doğru terapisti, uygun odayı ve hizmetin süresini birlikte rezerve eder. Çift masajı gibi hizmetlerde iki terapist ve tek oda gerekir. Takvim bu kaynakları birlikte gördüğünde çakışma plan aşamasında engellenir.',
+          'Seanslar arasına temizlik ve hazırlık süresi eklemek, günün sonuna doğru biriken gecikmeleri önler.',
+        ],
+      },
+      {
+        id: 'paket',
+        title: 'Seans paketleri ve müşteri kaydı',
+        blocks: [
+          'Paket satışı SPA’lar için düzenli gelirin en önemli kaynağıdır. Her pakette kaç seans kaldığı, son kullanma tarihi ve hangi hizmetlerde geçerli olduğu müşteri kartında görünmelidir. Müşterinin tercih ettiği masaj basıncı, alerjileri ve notları da aynı kartta durursa her ziyaret kişisel hissettirir.',
+        ],
+      },
+      {
+        id: 'program',
+        title: 'SPA programında aranacak özellikler',
+        blocks: [
+          ['Terapist, oda ve hizmet süresine göre randevu planlama', 'Müşteri kartı, notlar ve seans geçmişi', 'Paket ve kalan seans takibi', 'Gelir ve gider hareketlerini gösteren finans görünümü', 'Telefondan ve resepsiyondan erişilebilen bulut altyapı'],
+          '[OdivonSPA](/urunler/odivon-spa) randevuları, müşterileri, seansları ve finansal hareketleri ortak bir çalışma alanında yönetir. Güzellik merkezi ağırlıklı işletmeler için cihaz ve oda planlaması da yapan [OdivonProBeauty](/urunler/odivon-pro-beauty) seçeneği vardır. İki ürünün de canlı demosunu ürün sayfasından açabilirsiniz.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'Masaj salonu için ayrı bir program gerekir mi?', a: 'Genel randevu uygulamaları çoğu zaman oda, terapist ve paket takibini birlikte yapamaz. SPA ve masaj salonları için bu üçünü birleştiren bir program daha az hata ve daha düzenli kasa sağlar.' },
+      { q: 'Seans paketleri nasıl takip edilir?', a: 'Satılan her paket müşteri kartına eklenir; her seansta kalan hak otomatik düşer ve hem resepsiyon hem müşteri kalan seansı görebilir.' },
+      { q: 'Otel SPA’ları da kullanabilir mi?', a: 'Evet. Otel misafirleri ve dışarıdan gelen müşteriler aynı takvimde planlanabilir; hizmetler oda ve terapist bazında yönetilir.' },
+    ],
+  },
+
+  'kucukbas-suru-takibi-rfid': {
+    intro: 'Koyun ve keçi yetiştiriciliğinde kârlılık, her hayvanı tanımaya bağlıdır: hangi koyun ikiz doğuruyor, hangi kuzu yeterince kilo almıyor, hangi hayvana hangi aşı yapıldı? Yüzlerce baş hayvanı defterle takip etmek ise hem zor hem de hataya açıktır. Bu rehberde küçükbaş sürü takibini RFID küpe ve dijital kayıtla nasıl düzenleyebileceğinizi anlattık.',
+    sections: [
+      {
+        id: 'neden-kayit',
+        title: 'Sürü kaydı neden bu kadar önemli?',
+        blocks: [
+          'Düzenli kayıt tutan bir işletme şu sorulara veriyle cevap verebilir:',
+          ['Hangi anaçlar daha verimli, hangileri sürüden çıkarılmalı?', 'Kuzuların günlük ağırlık artışı beklenen seviyede mi?', 'Hangi hayvanın aşı, ilaç ve tedavi geçmişi nedir?', 'Bir kilo canlı ağırlığın yem maliyeti ne kadar?'],
+          'Bu kayıtlar, resmi kayıt sistemlerine yapılması gereken bildirimlerden ayrı olarak işletmenin kendi kararlarını desteklemek için tutulur.',
+        ],
+      },
+      {
+        id: 'rfid',
+        title: 'RFID küpe ile sayım ve kimlik',
+        blocks: [
+          'Elektronik (RFID) küpe, her hayvanın numarasının bir okuyucuyla temassız okunmasını sağlar. Ağıl çıkışında ya da tartı başında okutma yapıldığında numara elle yazılmaz, karışıklık ve yazım hatası ortadan kalkar.',
+          '**Canlı sayım:** Okuyucudan geçen hayvanlar listeyle karşılaştırılır; eksik ya da fazla hayvan anında görülür. Meradan dönüşte sayım dakikalar içinde biter.',
+        ],
+      },
+      {
+        id: 'kayitlar',
+        title: 'Hangi kayıtlar tutulmalı?',
+        blocks: [
+          ['**Ağırlık:** Doğum, sütten kesim ve satış öncesi tartımlar', '**Döl verimi:** Aşım, kuzulama tarihi, ikiz/tekiz ve kuzu sağ kalımı', '**Sağlık:** Aşı, parazit uygulaması, tedavi ve ilaç arınma süreleri', '**Rasyon ve maliyet:** Grup bazında yem tüketimi ve maliyeti'],
+          'Bu kayıtlar her hayvanın kartında birikir; böylece damızlık seçimi tahmine değil, geçmiş verilere dayanır.',
+        ],
+      },
+      {
+        id: 'dijital',
+        title: 'Sahadan karara: dijital sürü yönetimi',
+        blocks: [
+          'Kaydın sahada, hayvanın başında girilmesi doğruluğu artırır. Telefon ya da tabletle çalışan bir sürü programı, tartı ve okuyucu verisini doğrudan hayvanın kartına işler; raporlar ofiste kendiliğinden hazır olur.',
+          '[OdivonFARM](/urunler/odivon-farm) koyun ve keçi işletmeleri için RFID küpe ve canlı sayım, ağırlık, döl verimi ve sağlık takibi ile rasyon ve maliyet görünümünü tek ekranda toplar. Canlı demoyu ürün sayfasından açabilirsiniz.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'RFID küpe okuyucu olmadan program kullanılabilir mi?', a: 'Evet. Küpe numaraları elle de girilebilir. Okuyucu, sayım ve tartı işlemlerini hızlandırır ve yazım hatalarını önler.' },
+      { q: 'Kuzu ağırlığı ne sıklıkla tartılmalı?', a: 'En azından doğumda, sütten kesimde ve satış öncesinde tartım önerilir. Daha sık tartım, büyüme sorunlarını erken fark etmeyi sağlar.' },
+      { q: 'Küçük işletmeler için sürü programı gerekli mi?', a: 'Birkaç yüz başın altındaki sürülerde bile damızlık seçimi ve sağlık geçmişi için düzenli kayıt fark yaratır. Dijital kayıt, defterin kaybolma ve okunamama riskini de ortadan kaldırır.' },
+    ],
+  },
+
+  'samo-entegrasyonu-search-api-xml-gate': {
+    intro: 'SAMO kullanan tur operatörleri ve acenteler için asıl soru, rezervasyon sistemindeki otel, fiyat ve müsaitlik verisini müşteriye ulaştığı kanallara, yani web sitesine, mobil uygulamaya ya da B2B acente paneline nasıl taşıyacaklarıdır. Bu rehberde SAMO entegrasyonunda kullanılan yolları ve bir entegrasyon projesini planlarken dikkat edilmesi gerekenleri anlattık.',
+    sections: [
+      {
+        id: 'neden',
+        title: 'SAMO entegrasyonu neden gerekir?',
+        blocks: [
+          'Rezervasyon verisi tek bir sistemde dururken satış birçok kanalda yapılır. Entegrasyon olmadan şu sorunlar ortaya çıkar:',
+          ['Web sitesindeki fiyatların elle güncellenmesi ve gecikmesi', 'Acentelerin müsaitliği telefonla ya da e-postayla sorması', 'Aynı rezervasyonun iki sisteme ayrı ayrı girilmesi', 'Kampanya ve kontenjan değişikliklerinin kanallara geç yansıması'],
+        ],
+      },
+      {
+        id: 'yollar',
+        title: 'Search API ve XML-Gate: iki farklı yol',
+        blocks: [
+          '**Search API**, arama ve fiyat sorgusu odaklı bir yoldur. Müşteri ya da acente tarih, bölge ve kişi sayısı girdiğinde uygun oteller ve fiyatlar anlık olarak sorgulanır. Kendi arayüzünüzü kurduğunuz web siteleri ve uygulamalar için uygundur.',
+          '**XML-Gate**, sistemler arası veri alışverişi için kullanılan XML tabanlı bir yoldur. Rezervasyon akışlarının ve referans verilerinin (otel, oda tipi, bölge gibi) başka bir sisteme aktarılması gereken B2B senaryolarda tercih edilir.',
+          'Hangi yolun uygun olduğu; kanalınıza, beklenen sorgu hacmine ve rezervasyonun hangi sistemde tamamlanacağına bağlıdır. Erişim ve kapsam bilgisi için SAMO tarafındaki hesap ve lisans koşullarınızı da kontrol edin.',
+        ],
+      },
+      {
+        id: 'planlama',
+        title: 'Entegrasyon projesini planlarken',
+        blocks: [
+          ['Hangi kanalın (web, mobil, B2B) hangi veriye ihtiyaç duyduğunu listeleyin', 'Referans verilerin ne sıklıkla güncelleneceğine karar verin', 'Fiyat ve müsaitlik sorgularında önbellek stratejisini belirleyin', 'Rezervasyonun onay, iptal ve hata durumlarını baştan tasarlayın', 'Test ortamında gerçek senaryolarla deneyin'],
+        ],
+      },
+      {
+        id: 'odivon',
+        title: 'OdivonSamoInt ile entegrasyon',
+        blocks: [
+          '[OdivonSamoInt](/urunler/odivon-samo-int) SAMO verilerini müşteri uygulamalarınıza veya B2B rezervasyon akışlarınıza bağlar. Search API ve XML-Gate seçenekleri, otel arama, fiyat ve rezervasyon akışları ile B2B referans verisi entegrasyonunu kapsar. Ayrıntılar için ürün sayfasını inceleyebilir ya da bizimle iletişime geçebilirsiniz.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'Search API mi XML-Gate mi seçmeliyim?', a: 'Kendi arama arayüzünüzü kuruyor ve anlık fiyat gösteriyorsanız Search API; sistemler arası rezervasyon ve referans veri aktarımı yapıyorsanız XML-Gate genellikle daha uygundur. Birçok projede ikisi birlikte kullanılır.' },
+      { q: 'SAMO entegrasyonu ne kadar sürer?', a: 'Süre; kanal sayısına, kullanılacak akışlara ve test sürecine göre değişir. Kapsamı netleştirdikten sonra gerçekçi bir plan çıkarmak en doğrusudur.' },
+      { q: 'Acenteler kendi panellerinden rezervasyon yapabilir mi?', a: 'Evet. B2B entegrasyonla acenteler müsaitlik ve fiyatı kendi panellerinden görüp rezervasyon akışını başlatabilir.' },
+    ],
+  },
+
+  'hazir-veri-api-nedir': {
+    intro: 'Bir uygulamaya “en yakın eczane”, “bölgedeki hastaneler” ya da “yakındaki banka şubeleri” gibi bir özellik eklemek kulağa basit gelir. Ama verinin toplanması, temizlenmesi ve güncel tutulması başlı başına bir projedir. Hazır veri API’leri bu yükü üstlenir. Bu rehberde veri API’sinin ne olduğunu ve kendi veritabanınızı kurmakla karşılaştırıldığında ne zaman mantıklı olduğunu anlattık.',
+    sections: [
+      {
+        id: 'nedir',
+        title: 'Veri API’si nedir?',
+        blocks: [
+          'API (uygulama programlama arayüzü), bir yazılımın başka bir yazılımdan veri istemesini sağlayan kurallar bütünüdür. Veri API’si ise belirli bir veri setini, örneğin hastane, eczane veya istasyon listesini, standart bir istekle sunar. Uygulamanız isteği gönderir, cevabı genellikle JSON formatında alır ve ekranda gösterir.',
+        ],
+      },
+      {
+        id: 'karsilastirma',
+        title: 'Kendi veritabanınız mı, hazır API mi?',
+        blocks: [
+          '**Kendi veritabanını kurmak** tam kontrol sağlar ama verinin kaynağını bulmak, düzenli güncellemek, adres ve konum bilgisini doğrulamak ekibinizin sürekli zamanını alır.',
+          '**Hazır API kullanmak** ise geliştirme süresini kısaltır; ekibiniz veriyle değil, ürünün kendisiyle uğraşır. Dikkat edilmesi gerekenler şunlardır:',
+          ['Verinin kapsamı ve hangi bölgeleri içerdiği', 'Güncelleme sıklığı', 'Erişim yöntemi, kimlik doğrulama ve kullanım sınırları', 'Dokümantasyonun açıklığı ve örnek istekler', 'Servis kesintisine karşı uygulamanızda önbellek ve yedek senaryosu'],
+        ],
+      },
+      {
+        id: 'kullanim',
+        title: 'Hangi projelerde kullanılır?',
+        blocks: [
+          ['Sağlık uygulamalarında hastane ve eczane arama', 'Finans ve kampanya uygulamalarında banka ve şube bilgisi', 'Mobilite ve araç uygulamalarında istasyon bulucu', 'Kurumsal uygulamalarda konum bazlı raporlama ve filtreleme'],
+          'Birden fazla kategoriye aynı katalogdan, benzer istek yapısıyla ulaşmak entegrasyonu daha da kolaylaştırır.',
+        ],
+      },
+      {
+        id: 'odivon',
+        title: 'OdivonAPI kataloğu',
+        blocks: [
+          '[OdivonAPI](/urunler/odivon-api) sağlık, ekonomi ve konum verilerine yönelik API’leri tek katalogda toplar. Hastane, eczane, banka ve istasyon verileri kategorilere ayrılmıştır; her servis için kapsam ve erişim bilgisi bulunur. Kataloğu ürün sayfasından inceleyebilirsiniz.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'REST API ile veri nasıl alınır?', a: 'Uygulamanız belirli bir adrese HTTP isteği gönderir; servis cevabı genellikle JSON formatında döner. Çoğu serviste istek, bir API anahtarı ile kimlik doğrulaması gerektirir.' },
+      { q: 'Hazır API kullanırken veriyi kendi sistemimde saklayabilir miyim?', a: 'Bu, servisin kullanım koşullarına bağlıdır. Performans için kısa süreli önbellek yaygındır; kalıcı saklama öncesinde koşulları kontrol edin.' },
+      { q: 'Mobil uygulamada API anahtarı nasıl korunur?', a: 'Anahtarı doğrudan uygulamanın içine gömmek yerine istekleri kendi sunucunuz üzerinden geçirmek daha güvenlidir.' },
+    ],
+  },
+
+  'tek-oturum-acma-sso-kurumsal-portal': {
+    intro: 'Bir şirket büyüdükçe kullandığı yazılım sayısı da artar: muhasebe, randevu, stok, CRM, insan kaynakları. Her birinin ayrı adresi, ayrı şifresi ve ayrı kullanıcı listesi olur. Çalışanlar şifre unutur, işten ayrılan birinin erişimi bir uygulamada açık kalır, yöneticiler kimin neye eriştiğini göremez. Tek oturum açma (SSO) ve kurumsal uygulama portalı bu dağınıklığa çözüm getirir.',
+    sections: [
+      {
+        id: 'sso-nedir',
+        title: 'Tek oturum açma (SSO) nedir?',
+        blocks: [
+          'SSO (single sign-on), kullanıcının bir kez giriş yaparak yetkili olduğu tüm uygulamalara tekrar şifre girmeden geçebilmesidir. Kimlik doğrulama tek bir noktada yapılır; diğer uygulamalar bu oturuma güvenir.',
+          'Kullanıcı için sonuç basittir: tek giriş, tek şifre. Yönetici için ise erişimin tek yerden açılıp kapatılması anlamına gelir.',
+        ],
+      },
+      {
+        id: 'faydalar',
+        title: 'SSO ve kurumsal portalın faydaları',
+        blocks: [
+          ['**Daha az şifre, daha az risk:** Çalışanlar tek ve güçlü bir şifreye odaklanır', '**Hızlı işe başlatma ve çıkış:** Yeni çalışanın erişimi tek yerden açılır, ayrılanınki tek yerden kapanır', '**Lisans görünürlüğü:** Şirketin hangi ürünlere sahip olduğu ve kimlerin kullandığı tek panoda görünür', '**Zaman kazancı:** Uygulamalar arası geçiş için tekrar tekrar giriş yapılmaz', '**Çoklu şirket yönetimi:** Birden fazla şirketi olan gruplarda kullanıcı doğru şirket bağlamıyla çalışır'],
+        ],
+      },
+      {
+        id: 'gecis',
+        title: 'Geçişte dikkat edilecekler',
+        blocks: [
+          ['Hangi uygulamaların portala bağlanacağını ve sahiplerini listeleyin', 'Rol ve yetki yapısını uygulamalar arasında tutarlı hale getirin', 'Ortak hesapları kişisel hesaplara dönüştürün', 'İşten çıkış sürecine erişim kapatma adımını ekleyin', 'Mümkünse iki adımlı doğrulamayı etkinleştirin'],
+        ],
+      },
+      {
+        id: 'odivon',
+        title: 'OdivonERP portalı',
+        blocks: [
+          'Birden fazla Odivon ürünü kullanan şirketler için [OdivonERP](/urunler/odivon-erp), lisanslı uygulamalara tek oturumdan ulaşılan kurumsal bir ürün portalıdır. Lisanslı modüller tek panoda görünür, ürünler arasında tek oturumla geçilir ve şirket seçimiyle doğru hesaba girilir. Portalı ürün sayfasından inceleyebilirsiniz.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'SSO güvenli mi?', a: 'Doğru kurulduğunda SSO güvenliği artırır: şifre sayısı azalır, erişim tek yerden yönetilir. Ana hesabın iki adımlı doğrulama ile korunması önerilir.' },
+      { q: 'SSO ile ERP aynı şey mi?', a: 'Hayır. ERP, işletme kaynaklarını yöneten yazılımların genel adıdır; SSO ise bu yazılımlara tek girişle erişmeyi sağlayan kimlik doğrulama yöntemidir.' },
+      { q: 'Küçük şirketler için SSO gerekli mi?', a: 'Kullanılan uygulama ve çalışan sayısı arttıkça fayda büyür. Birkaç uygulamayı birden kullanan küçük ekipler bile şifre karmaşasından ve unutulan erişimlerden kurtulur.' },
+    ],
+  },
+
   'surucu-kursu-ders-planlama': {
     intro: 'Bir sürücü kursunun günü direksiyon dersleriyle döner. Her ders üç şeyi aynı saatte bir araya getirmek zorundadır: kursiyer, o sınıf için yetkili eğitmen ve uygun bir eğitim aracı. Biri eksik kaldığında ders yanar, kursiyer bekler, araç boşa park halinde durur. Bu rehberde direksiyon derslerini çakışmasız planlamanın yollarını ve bir sürücü kursu programında aranacak özellikleri topladık.',
     sections: [

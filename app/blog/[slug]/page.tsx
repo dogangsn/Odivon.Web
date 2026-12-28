@@ -37,7 +37,9 @@ export default async function BlogPostPage({ params }: Params) {
   if (!post || !body) notFound();
   const url = `${site.url}/blog/${post.slug}`;
   const related = post.products.map(id => products.find(p => p.id === id)).filter(p => p !== undefined);
-  const more = blogPosts.filter(p => p.slug !== post.slug).slice(0, 3);
+  // Related posts first (shared product, category or keyword), then newest.
+  const score = (p: typeof post) => p.products.filter(id => post.products.includes(id)).length * 3 + (p.category === post.category ? 2 : 0) + p.keywords.filter(k => post.keywords.includes(k)).length;
+  const more = blogPosts.filter(p => p.slug !== post.slug).map((p, i) => ({ p, i, s: score(p) })).sort((a, b) => b.s - a.s || a.i - b.i).slice(0, 3).map(x => x.p);
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -100,6 +102,7 @@ export default async function BlogPostPage({ params }: Params) {
           <h2>Sık sorulan sorular</h2>
           {body.faq.map(item => <details key={item.q}><summary>{item.q}</summary><p><BlogText text={item.a} /></p></details>)}
         </section>
+        <ul className="blog-tags" aria-label="Etiketler">{post.keywords.map(k => <li key={k}>#{k.toLocaleLowerCase('tr').replace(/\s+/g, '')}</li>)}</ul>
         <div className="blog-cta blog-cta-inline">
           <div><h2>{related.length === 1 ? `${related[0].name} ile hemen deneyin` : 'İlgili Odivon ürünlerini deneyin'}</h2><p>Canlı demoyu açın, kendi iş akışınızı birkaç dakikada deneyin. Sorularınız için bize {site.phone} numarasından ya da {site.email} adresinden ulaşabilirsiniz.</p></div>
           <div className="blog-cta-actions">{related.map(p => <Link key={p.id} className="button" href={`/urunler/${p.id}`}>{p.name}<ArrowUpRight size={18} /></Link>)}</div>

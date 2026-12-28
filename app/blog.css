@@ -48,3 +48,5 @@
   .header nav{overflow-x:auto;scrollbar-width:none;gap:16px;justify-content:flex-start}
   .header nav a{white-space:nowrap}
 }
+.blog-body .blog-tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:40px 0 0}
+.blog-body .blog-tags li{margin:0;padding:6px 12px;border-radius:999px;border:1px solid var(--border);background:var(--subtle);font-size:13px;color:var(--muted)}
